@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # L'image de l'API embarque les modèles d'embeddings : le disque du runner
       # doit être dégagé avant la construction, sinon elle échoue faute de place.

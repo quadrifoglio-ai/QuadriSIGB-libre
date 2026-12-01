@@ -30,7 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # L'image de l'interface de programmation embarque les modèles d'embeddings
       # et pèse une douzaine de gigaoctets : le disque du runner doit être dégagé
