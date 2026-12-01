@@ -38,7 +38,7 @@
     "html5-qrcode": "^2.3.8",
     "idb": "^8.0.3",
     "leaflet": "^1.9.4",
-    "lucide-react": "^0.469.0",
+    "lucide-react": "^1.83.0",
     "openseadragon": "^6.0.2",
     "pdfjs-dist": "^6.2.108",
     "qrcode.react": "^4.2.0",
