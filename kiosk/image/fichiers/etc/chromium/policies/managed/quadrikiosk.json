@@ -1,0 +1,16 @@
+{
+  "ProxyMode": "direct",
+  "DeveloperToolsAvailability": 2,
+  "URLBlocklist": ["file://*", "chrome://*", "chrome-extension://*", "view-source:*"],
+  "PasswordManagerEnabled": false,
+  "AutofillAddressEnabled": false,
+  "AutofillCreditCardEnabled": false,
+  "BrowserSignin": 0,
+  "SyncDisabled": true,
+  "BrowserAddPersonEnabled": false,
+  "BrowserGuestModeEnabled": false,
+  "ExtensionInstallBlocklist": ["*"],
+  "PromptForDownloadLocation": true,
+  "DefaultBrowserSettingEnabled": false,
+  "MetricsReportingEnabled": false
+}

@@ -1,0 +1,6 @@
+# Instance qui convertit à l'écran les exports PMB, Decalog ou Syrtis : le dépôt des connecteurs,
+# en lecture seule. Sans ce fichier, la console de reprise reçoit seulement des paquets déjà convertis.
+services:
+  api:
+    volumes:
+      - ${QS_DEPOT_CONNECTEURS:-../quadri-migration}:/quadri-migration:ro

@@ -1,0 +1,31 @@
+##############################################################################
+# Chiffrement au repos de la base, à ajouter à la pile de production et à la
+# plateforme de test et de formation.
+#
+#   exploitation/chiffrer_au_repos.sh --preparer /etc/quadrisigb/chiffrement
+#   QS_CHIFFREMENT_DIR=/etc/quadrisigb/chiffrement docker compose \
+#     -f docker-compose.yml -f docker-compose.chiffrement.yml up -d db
+#
+# Tablespaces, journaux de transactions, tables Aria, fichiers temporaires et journaux
+# binaires : tout ce que le moteur écrit sur le disque passe par la clé. Les fichiers déposés
+# reposent sur le volume chiffré décrit à exploitation/README.md.
+##############################################################################
+
+services:
+  db:
+    command:
+      - --max-connections=300
+      - --plugin-load-add=file_key_management
+      - --file-key-management-filename=/etc/mysql/chiffrement/cles.txt
+      - --file-key-management-encryption-algorithm=AES_CTR
+      - --innodb-encrypt-tables=ON
+      - --innodb-encrypt-log=ON
+      - --innodb-encrypt-temporary-tables=ON
+      - --innodb-encryption-threads=2
+      - --innodb-encryption-rotate-key-age=1
+      - --encrypt-tmp-disk-tables=ON
+      - --encrypt-tmp-files=ON
+      - --encrypt-binlog=ON
+      - --aria-encrypt-tables=ON
+    volumes:
+      - ${QS_CHIFFREMENT_DIR:-/etc/quadrisigb/chiffrement}:/etc/mysql/chiffrement:ro

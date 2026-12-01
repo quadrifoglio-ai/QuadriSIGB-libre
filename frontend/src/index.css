@@ -1,0 +1,304 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary-50:  239 246 251;
+    --color-primary-100: 214 234 245;
+    --color-primary-200: 173 213 235;
+    --color-primary-300: 132 192 225;
+    --color-primary-400:  91 171 215;
+    --color-primary-500:  50 150 205;
+    --color-primary-600:  29 106 150;
+    --color-primary-700:  22  82 120;
+    --color-primary-800:  15  58  90;
+    --color-primary-900:   8  34  60;
+
+    /* Accent : par défaut, la couleur principale. La charte peut le remplacer. */
+    --color-accent: var(--color-primary-600);
+    --color-accent-pale: var(--color-primary-100);
+    --color-accent-fonce: var(--color-primary-800);
+
+    --color-surface: 240 246 251;
+    --color-sidebar:  15  42  61;
+
+    --font-sans: "Inter";
+
+    /* Radius : défaut : doux (valeurs historiques) */
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --radius-2xl: 20px;
+
+    /* Ombres : défaut : douces (valeurs historiques) */
+    --shadow-card: 0 1px 2px rgba(29,106,150,0.04), 0 4px 12px rgba(29,106,150,0.06);
+    --shadow-card-hover: 0 2px 8px rgba(29,106,150,0.08), 0 8px 24px rgba(29,106,150,0.10);
+    --shadow-btn: 0 4px 12px rgba(29,106,150,0.3);
+  }
+
+  /* Preset style "équilibré" : arrondis plus sobres */
+  html[data-style-preset="equilibre"] {
+    --radius-lg: 8px;
+    --radius-xl: 12px;
+    --radius-2xl: 16px;
+  }
+
+  /* Preset style "net" : presque sans arrondi, look plus structuré */
+  html[data-style-preset="net"] {
+    --radius-lg: 4px;
+    --radius-xl: 6px;
+    --radius-2xl: 8px;
+  }
+
+  /* Preset ombre "marquée" : plus d'ancrage visuel */
+  html[data-shadow-preset="marque"] {
+    --shadow-card: 0 2px 4px rgba(0,0,0,0.08), 0 8px 20px rgba(0,0,0,0.12);
+    --shadow-card-hover: 0 4px 12px rgba(0,0,0,0.12), 0 12px 28px rgba(0,0,0,0.18);
+    --shadow-btn: 0 6px 16px rgba(29,106,150,0.4);
+  }
+
+  /* Preset ombre "aucune" : interface plate */
+  html[data-shadow-preset="aucune"] {
+    --shadow-card: none;
+    --shadow-card-hover: none;
+    --shadow-btn: none;
+  }
+
+  /* Densité "compacte" : réduction globale de l'interface via rem */
+  html[data-density="compacte"] {
+    font-size: 14px;
+  }
+
+  body {
+    @apply bg-surface text-gray-900 font-sans;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-4 py-2 rounded-lg bg-primary text-white text-sm font-medium hover:bg-primary/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply px-4 py-2 rounded-lg border border-gray-200 bg-white text-gray-700 text-sm font-medium hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .input {
+    @apply w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30;
+  }
+
+  /* Rendu du contenu CMS (TipTap output) : partagé entre éditeur et page publique */
+  .prose-cms {
+    @apply text-sm leading-relaxed text-gray-700;
+  }
+  .prose-cms p { @apply my-2; }
+  .prose-cms p:first-child { @apply mt-0; }
+  .prose-cms p:last-child { @apply mb-0; }
+  .prose-cms h2 { @apply text-lg font-semibold text-gray-900 mt-4 mb-2; }
+  .prose-cms h3 { @apply text-base font-semibold text-gray-900 mt-3 mb-1.5; }
+  .prose-cms ul { @apply list-disc ml-5 my-2 space-y-0.5; }
+  .prose-cms ol { @apply list-decimal ml-5 my-2 space-y-0.5; }
+  .prose-cms li { @apply pl-1; }
+  .prose-cms a { @apply text-primary underline hover:text-primary/80; }
+  .prose-cms blockquote { @apply border-l-4 border-gray-200 pl-4 italic text-gray-600 my-3; }
+  .prose-cms strong { @apply font-semibold text-gray-900; }
+  .prose-cms em { @apply italic; }
+  .prose-cms hr { @apply my-6 border-0 border-t border-gray-200; }
+  .prose-cms img { @apply rounded-lg max-w-full h-auto my-3 border border-gray-100; }
+  /* Iframes responsives (vidéos YouTube/Vimeo, formulaires, cartes) : wrapper avec ratio 16:9 */
+  .prose-cms .iframe-wrapper {
+    @apply relative w-full my-4 rounded-lg overflow-hidden border border-gray-100;
+    padding-top: 56.25%;
+  }
+  .prose-cms .iframe-wrapper iframe {
+    @apply absolute top-0 left-0 w-full h-full;
+    border: 0;
+  }
+  /* Iframes nues (sans wrapper, ex. Framaforms en hauteur fixe) : fallback raisonnable */
+  .prose-cms iframe { @apply w-full my-4 rounded-lg border border-gray-100; min-height: 360px; }
+  /* Accordéon natif (details/summary) */
+  .prose-cms details {
+    @apply my-2 rounded-xl border border-gray-200 bg-white overflow-hidden;
+  }
+  .prose-cms details > summary {
+    @apply px-4 py-3 cursor-pointer font-medium text-gray-900 select-none flex items-center gap-2 hover:bg-gray-50;
+    list-style: none;
+  }
+  .prose-cms details > summary::-webkit-details-marker { display: none; }
+  .prose-cms details > summary::before {
+    content: '▸';
+    @apply text-gray-400 transition-transform;
+    display: inline-block;
+  }
+  .prose-cms details[open] > summary::before {
+    transform: rotate(90deg);
+  }
+  .prose-cms details > *:not(summary) { @apply px-4 pb-3; }
+  /* Galerie d'images en grille responsive */
+  .prose-cms .cms-gallery {
+    @apply grid gap-2 my-4;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  }
+  .prose-cms .cms-gallery img {
+    @apply m-0 rounded-lg w-full h-40 object-cover border border-gray-100 cursor-zoom-in;
+  }
+  /* Encadrés (callouts) */
+  .prose-cms .cms-callout { @apply my-3 px-4 py-3 rounded-xl border-l-4 border-gray-300 bg-gray-50; }
+  .prose-cms .cms-callout-info { @apply border-l-blue-400 bg-blue-50/60; }
+  .prose-cms .cms-callout-warning { @apply border-l-amber-400 bg-amber-50/60; }
+  .prose-cms .cms-callout-success { @apply border-l-emerald-400 bg-emerald-50/60; }
+  /* Tableaux : wrapper scroll-x mobile via CSS uniquement (pas besoin de JS) */
+  .prose-cms table {
+    @apply my-3 w-full border-collapse text-sm;
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .prose-cms thead { @apply bg-gray-50; }
+  .prose-cms th, .prose-cms td {
+    @apply border border-gray-200 px-3 py-2 align-top;
+    white-space: normal;
+  }
+  .prose-cms th { @apply text-left font-semibold text-gray-900; }
+  .prose-cms tr:hover td { @apply bg-gray-50/60; }
+  /* Resize visuel des cellules dans l'éditeur TipTap */
+  .prose-cms .ProseMirror-selectednode { @apply outline outline-2 outline-primary; }
+  .prose-cms .selectedCell { @apply bg-primary/10; }
+  .prose-cms p.is-editor-empty:first-child::before {
+    content: attr(data-placeholder);
+    float: left;
+    color: #cbd5e1;
+    pointer-events: none;
+    height: 0;
+  }
+
+  /* Grille CMS pour layouts multi-colonnes (column_span 1-12 par bloc) */
+  .cms-row {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+  /* Sur mobile, tous les blocs en pleine largeur, peu importe column_span */
+  @media (max-width: 767px) {
+    .cms-row > * {
+      grid-column: span 12 / span 12 !important;
+    }
+  }
+}
+
+/* ────────────────────────────────────────────────────────────────────────────
+   Couleurs de texte lisibles (WCAG 2.1, critère 1.4.3, rapport minimal 4,5:1)
+
+   Les nuances les plus claires de la palette servent partout à écrire les
+   informations secondaires : dates, compteurs, libellés de colonnes, textes
+   d'aide. Sur fond blanc comme sur les fonds gris et colorés de l'application,
+   elles descendaient sous le rapport de contraste exigé : jusqu'à 1,35:1 pour
+   un texte gris clair sur fond bleuté.
+
+   Le rattrapage se fait ici, sur les classes utilitaires elles-mêmes, plutôt
+   que dans les quelque mille cinq cents endroits qui les emploient : une
+   correction page par page laisserait repasser le défaut au premier écran
+   ajouté. Les valeurs retenues gardent la hiérarchie visuelle : le texte
+   secondaire reste plus clair que le texte principal : tout en tenant 4,8:1
+   au minimum sur les huit fonds employés par l'interface.
+
+   Ces règles sont volontairement placées après les utilitaires Tailwind : à
+   spécificité égale, la dernière déclaration l'emporte. Les variantes d'état
+   (survol, focus) et le thème sombre ont une spécificité supérieure et ne sont
+   donc pas touchés.
+   ──────────────────────────────────────────────────────────────────────────── */
+
+.text-gray-300,
+.text-gray-400 { color: #55606e; }
+.text-gray-500 { color: #4b5563; }
+.text-slate-300,
+.text-slate-400 { color: #55606e; }
+.text-slate-500 { color: #4b5563; }
+
+.text-red-400,
+.text-red-500,
+.text-red-600 { color: #b91c1c; }
+.text-orange-400,
+.text-orange-500,
+.text-orange-600 { color: #9a3412; }
+.text-amber-500,
+.text-amber-600,
+.text-yellow-500,
+.text-yellow-600 { color: #92400e; }
+.text-green-400,
+.text-green-500,
+.text-green-600 { color: #166534; }
+.text-emerald-500,
+.text-emerald-600 { color: #065f46; }
+.text-blue-400,
+.text-blue-500,
+.text-blue-600 { color: #1d4ed8; }
+.text-indigo-400,
+.text-indigo-500,
+.text-indigo-600 { color: #3730a3; }
+.text-purple-400,
+.text-purple-500,
+.text-purple-600 { color: #6b21a8; }
+.text-teal-500,
+.text-teal-600 { color: #115e59; }
+
+/* Bleu de la charte employé en texte : les nuances claires et les variantes
+   translucides ne passaient pas sur fond blanc ni sur le fond bleuté. */
+.text-primary\/60,
+.text-primary\/70,
+.text-primary\/80,
+.text-primary-400,
+.text-primary-500 { color: rgb(var(--color-primary-700)); }
+
+/* Barre de navigation sur fond marine : le blanc translucide servait à écrire
+   les intitulés de rubriques et les mentions de bas de barre. */
+.text-white\/20,
+.text-white\/25,
+.text-white\/30,
+.text-white\/40,
+.text-white\/50,
+.text-white\/60 { color: rgba(255, 255, 255, 0.72); }
+
+
+/* Poignée de largeur posée sur les en-têtes de tableau (hooks/useColonnesReglablesPartout). */
+.poignee-colonne {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: 8px;
+  cursor: col-resize;
+  user-select: none;
+  touch-action: none;
+  z-index: 1;
+}
+.poignee-colonne::after {
+  content: "";
+  position: absolute;
+  right: 2px;
+  top: 25%;
+  height: 50%;
+  width: 1px;
+  background: #e5e7eb;
+}
+.poignee-colonne:hover::after,
+.poignee-colonne:focus-visible::after {
+  background: rgb(var(--color-primary-600));
+  width: 2px;
+}
+.poignee-colonne:focus-visible { outline: none; }
+
+
+/* Affichage adapté aux déficiences visuelles : réglages choisis par le lecteur sur le portail. */
+html[data-grands-caracteres] { font-size: 125%; }
+html[data-espacement] body { letter-spacing: 0.06em; word-spacing: 0.16em; line-height: 1.8; }
+html[data-sans-animation] *, html[data-sans-animation] *::before, html[data-sans-animation] *::after {
+  animation: none !important; transition: none !important; scroll-behavior: auto !important;
+}
+html[data-contraste] body *:not(img):not(svg):not(svg *):not(video):not(canvas):not(.leaflet-marker-icon):not(.leaflet-marker-icon *) {
+  background-color: #fff !important; background-image: none !important; color: #000 !important; border-color: #000 !important;
+}
+html[data-contraste] body { background: #fff !important; }
+html[data-contraste] a { text-decoration: underline !important; }
+html[data-contraste] button, html[data-contraste] input, html[data-contraste] select, html[data-contraste] textarea {
+  border: 2px solid #000 !important;
+}
+html[data-contraste] :focus-visible { outline: 3px solid #000 !important; outline-offset: 2px !important; }

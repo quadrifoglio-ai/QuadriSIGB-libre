@@ -1,0 +1,35 @@
+##############################################################################
+# Override préproduction
+#
+# Usage :
+#   docker compose -f docker-compose.yml -f docker-compose.preprod.yml up -d
+#
+# Effets :
+#   - flag QSIGB_ENV=preprod (active kill switch outbound webhook + bandeau UI)
+#   - SMTP redirigé vers mailhog (les mails sont capturés, jamais envoyés)
+#   - UI mailhog exposée sur le port 8567 (à publier via reverse proxy si besoin)
+##############################################################################
+
+services:
+  mailhog:
+    image: mailhog/mailhog:latest
+    container_name: quadrisigb-mailhog
+    restart: always
+    init: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    ports:
+      - "127.0.0.1:8567:8025"
+
+  api:
+    environment:
+      QSIGB_ENV: preprod
+      SMTP_HOST: mailhog
+      SMTP_PORT: "1025"
+      SMTP_USER: ""
+      SMTP_PASS: ""
+      SMTP_FROM: preprod@quadrisigb.local
+    depends_on:
+      - db
+      - meilisearch
+      - mailhog

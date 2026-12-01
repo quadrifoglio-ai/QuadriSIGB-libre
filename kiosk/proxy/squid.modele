@@ -1,0 +1,21 @@
+# Proxy filtrant des postes publics. Remplacez @SOUS_RESEAU@ (par exemple 192.168.50.0/24).
+# Les listes viennent de maj-listes.sh ; le profil de chaque poste vient du SIGB.
+http_port 3128
+visible_hostname quadrikiosk-proxy
+
+acl postes src @SOUS_RESEAU@
+acl SSL_ports port 443
+acl Safe_ports port 80 443
+acl CONNECT method CONNECT
+
+external_acl_type profil_poste ttl=15 negative_ttl=15 children-max=5 %SRC %DST /usr/local/bin/kiosk-acl-profil
+acl profil_autorise external profil_poste
+
+http_access deny !Safe_ports
+http_access deny CONNECT !SSL_ports
+http_access deny !postes
+http_access allow profil_autorise
+http_access deny all
+
+cache deny all
+access_log daemon:/var/log/squid/access.log squid

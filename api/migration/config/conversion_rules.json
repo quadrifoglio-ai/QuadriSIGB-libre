@@ -1,0 +1,1486 @@
+{
+ "lots": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "regles": [
+  {
+   "zone": "1",
+   "libelle": "Identifiant BnF",
+   "regle_brute": "OUI sauf lot 1",
+   "commentaire": "",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "3",
+   "libelle": "Lien ARK BnF",
+   "regle_brute": "OUI sauf lot 1",
+   "commentaire": "Actuellement en 003 dans Sierra mais censé être basculé en 033. Voir si on le bascule en 033 mais on prend",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "5",
+   "libelle": "Date et heure dernière màj BnF",
+   "regle_brute": "NON",
+   "commentaire": "car info propre à BnF.",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "garder_local",
+    "3": "garder_local",
+    "4": "garder_local",
+    "5": "garder_local",
+    "6": "garder_local",
+    "7": "garder_local",
+    "8": "garder_local"
+   }
+  },
+  {
+   "zone": "10",
+   "libelle": "ISBN",
+   "regle_brute": "OUI sauf lot 1",
+   "commentaire": "Modif manuelle : on développe parfois le $b : recommandation RDA. Problème mineur car possible faire ensuite une màj globale pour dvlpper br en broché et rel en relié et cart en cartonné.",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "11",
+   "libelle": "ISSN",
+   "regle_brute": "OUI sauf lot 1",
+   "commentaire": "uniquement notices périodiques.",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "12",
+   "libelle": "Empreinte (livre ancien)",
+   "regle_brute": "NON",
+   "commentaire": "ne concerne que patrimoine.",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "garder_local",
+    "3": "garder_local",
+    "4": "garder_local",
+    "5": "garder_local",
+    "6": "garder_local",
+    "7": "garder_local",
+    "8": "garder_local"
+   }
+  },
+  {
+   "zone": "13",
+   "libelle": "ISMN",
+   "regle_brute": "OUI sauf lot 1",
+   "commentaire": "partitions",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "14",
+   "libelle": "Identifiant d’article de périodique",
+   "regle_brute": "OUI sauf lot 1",
+   "commentaire": "pour le dépouillement ? Mais on n’en fait pas donc pas de notices concernées…",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "15",
+   "libelle": "ISRN (Intern. Stand. Technical Report number)",
+   "regle_brute": "OUI sauf lot 1",
+   "commentaire": "n° pour les rapports officiels (ex CEA). Jamais vu mais possible qu’on en ait… Enfin, si publiés par éditeur sinon c’est de la littérature grise et alors, peu probable qu’on en ait, même au patrimoine",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "16",
+   "libelle": "ISRC (Intern. Stand. Recording Code)",
+   "regle_brute": "OUI sauf lot 1",
+   "commentaire": "n° d’enregistrement audio et vidéo. Jamais vu.",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "17",
+   "libelle": "Autre identifiant",
+   "regle_brute": "NON",
+   "commentaire": "a priori, pas utilisé ni chez nous ni à la BnF ? Dans le doute, pas écrasement BnF",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "garder_local",
+    "3": "garder_local",
+    "4": "garder_local",
+    "5": "garder_local",
+    "6": "garder_local",
+    "7": "garder_local",
+    "8": "garder_local"
+   }
+  },
+  {
+   "zone": "20",
+   "libelle": "N° dans la bibliographie nationale",
+   "regle_brute": "NON",
+   "commentaire": "pas importé jusqu’à présent, ne me semble pas utile de l’avoir, si ?",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "garder_local",
+    "3": "garder_local",
+    "4": "garder_local",
+    "5": "garder_local",
+    "6": "garder_local",
+    "7": "garder_local",
+    "8": "garder_local"
+   }
+  },
+  {
+   "zone": "21",
+   "libelle": "N° de dépôt légal ou de copyright",
+   "regle_brute": "NON",
+   "commentaire": "Aucun souvenir de l’avoir jamais vu dans une notice BnF. Info inutile pour nous ?",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "garder_local",
+    "3": "garder_local",
+    "4": "garder_local",
+    "5": "garder_local",
+    "6": "garder_local",
+    "7": "garder_local",
+    "8": "garder_local"
+   }
+  },
+  {
+   "zone": "22",
+   "libelle": "N° de publication officielle",
+   "regle_brute": "OUI sauf lot 1",
+   "commentaire": "ne concerne pas la lecture publique mais oui par défaut pour les magasins et FJP",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "29",
+   "libelle": "N° national de thèse",
+   "regle_brute": "OUI sauf lot 1",
+   "commentaire": "ne concerne pas la lecture publique mais oui par défaut pour les magasins et FJP",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "71",
+   "libelle": "N° de référence pr CD, partitions, DVD",
+   "regle_brute": "OUI sauf lot 1",
+   "commentaire": "",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "73",
+   "libelle": "EAN",
+   "regle_brute": "OUI sauf lot 1",
+   "commentaire": "Obligatoire",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "100",
+   "libelle": "Données générales de traitement",
+   "regle_brute": "OUI sauf lot 1",
+   "commentaire": "",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "101",
+   "libelle": "Langues de la ressource",
+   "regle_brute": "OUI sauf lot 1",
+   "commentaire": "a priori, y a des chances que soit plus complète et correcte à la BnF que nos vieilles notices.",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "102",
+   "libelle": "Pays de publication",
+   "regle_brute": "OUI sauf lot 1",
+   "commentaire": "idem",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "105",
+   "libelle": "Données codées – Monographies textuelles",
+   "regle_brute": "NON",
+   "commentaire": "car zone « par défaut » rarement correcte à la BNF + risquerait détruire tout notre travail de correction par lots qui, bien qu’imparfait, est tjrs mieux que BnF",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "garder_local",
+    "3": "garder_local",
+    "4": "garder_local",
+    "5": "garder_local",
+    "6": "garder_local",
+    "7": "garder_local",
+    "8": "garder_local"
+   }
+  },
+  {
+   "zone": "106",
+   "libelle": "Données codées – Forme de la ressource",
+   "regle_brute": "OUI sauf lot 1",
+   "commentaire": "a priori, BNF correcte",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "110",
+   "libelle": "Données codées – Périodiques",
+   "regle_brute": "OUI sauf lot 1",
+   "commentaire": "je ne maîtrise pas cette zone, donc vaut mieux la BNF",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "115",
+   "libelle": "Données codées – Vidéo",
+   "regle_brute": "OUI sauf lot 1",
+   "commentaire": "idem",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "121",
+   "libelle": "Données codées – Cartes (caract. matérielles)",
+   "regle_brute": "OUI sauf lot 1",
+   "commentaire": "idem",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "123",
+   "libelle": "Données codées – Cartes (échelle)",
+   "regle_brute": "OUI sauf lot 1",
+   "commentaire": "idem",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "125-128",
+   "libelle": "Données codées – CD et partitions",
+   "regle_brute": "OUI sauf lot 1",
+   "commentaire": "idem",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "135",
+   "libelle": "Données codées – Ressource numérique",
+   "regle_brute": "OUI sauf lot 1",
+   "commentaire": "non applicable sauf compléments multimédias en ligne (mais j’ai jamais vu cette zone utilisée) ou PnB (n’est pas utilisée non plus chez nous)",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "181",
+   "libelle": "Données codées – Forme du contenu (TB)",
+   "regle_brute": "NON sauf lots 3 et 4",
+   "commentaire": "Corrections par lots en cours. Incertitude pour notices magasin et Fondation Hélène Roussel car vieilles notices souvent lacunaire : mieux vaut récupérer infos BnF que faire une mise à jour par lots à l’aveugle ?",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "garder_local",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "garder_local",
+    "6": "garder_local",
+    "7": "garder_local",
+    "8": "garder_local"
+   }
+  },
+  {
+   "zone": "182",
+   "libelle": "Données codées – Type de médiation (TB)",
+   "regle_brute": "NON sauf lots 3 et 4",
+   "commentaire": "idem que 181",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "garder_local",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "garder_local",
+    "6": "garder_local",
+    "7": "garder_local",
+    "8": "garder_local"
+   }
+  },
+  {
+   "zone": "183",
+   "libelle": "Données codées – Type de support (TB)",
+   "regle_brute": "NON",
+   "commentaire": "Zone absente à la BNF pour le moment, seulement appliquée par le Sudoc. Si manquante, sera possible faire mise à jour globale pour la rajouter selon les 181-182",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "garder_local",
+    "3": "garder_local",
+    "4": "garder_local",
+    "5": "garder_local",
+    "6": "garder_local",
+    "7": "garder_local",
+    "8": "garder_local"
+   }
+  },
+  {
+   "zone": "200",
+   "libelle": "Titre et mentions de responsabilité",
+   "regle_brute": "NON sauf lots 2, 3 et 4",
+   "commentaire": "Faisons énorme travail reprise pour les séries (bd, mangas, romans, quelques PL) et la requalif. Travail de complétude plus ponctuel pour le reste. Pour les séries, soit on élargit à toutes les fictions romans et BD (par la cote et/ou la localisation), soit on limite aux séries (notices ayant une zo",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "garder_local",
+    "6": "garder_local",
+    "7": "garder_local",
+    "8": "garder_local"
+   }
+  },
+  {
+   "zone": "203",
+   "libelle": "Forme du contenu et type de médiation",
+   "regle_brute": "OUI (mais de toute façon absente à la BnF)",
+   "commentaire": "Zone IFLA : reprise des infos 181-182 (données codées) mais explicitées (enfin, dans notre jargon bibliothéconomique, ce qui n’est pas forcément très parlant pour le public). Jamais vue cette zone à la BnF. Dans les notices BnF, les 181-182 sont déjà « traduites » pour l’affichage public dans notre ",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "205",
+   "libelle": "Mention d’édition",
+   "regle_brute": "OUI sauf lot 1",
+   "commentaire": "",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "206",
+   "libelle": "Cartes – données mathématiques",
+   "regle_brute": "OUI sauf lot 1",
+   "commentaire": "je ne maîtrise pas cette zone, donc vaut mieux la BNF",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "207",
+   "libelle": "Périodiques – numérotation",
+   "regle_brute": "OUI sauf lot 1",
+   "commentaire": "a priori, BnF et Sudoc sont à jour",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "208",
+   "libelle": "Partitions – présentation musicale",
+   "regle_brute": "OUI sauf lot 1",
+   "commentaire": "je ne maîtrise pas cette zone, donc vaut mieux la BNF",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "210",
+   "libelle": "Adresse bibliographique (ISBD obsolète)",
+   "regle_brute": "NON",
+   "commentaire": "a priori, ne sera plus nécessaire dans le futur SIGB + la BnF a déjà tout basculé en 214, non ? Donc, inutile ? À protéger quand même au cas où et on pourra la supprimer par mise à jour globale ensuite si besoin ?",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "garder_local",
+    "3": "garder_local",
+    "4": "garder_local",
+    "5": "garder_local",
+    "6": "garder_local",
+    "7": "garder_local",
+    "8": "garder_local"
+   }
+  },
+  {
+   "zone": "211",
+   "libelle": "Date de publication prévue",
+   "regle_brute": "OUI sauf lot 1",
+   "commentaire": "vue très souvent dans notice Electre (catalogage avant publication) mais aucun souvenir de l’avoir vue dans une notice BnF (car catalogage « en retard », tjrs après publication. Actuellement, zone non protégée qui « disparaît » après écrasement BnF. Ne me semble pas utile de la protéger",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "214",
+   "libelle": "Adresse bibliographique (RDA)",
+   "regle_brute": "OUI sauf lot 1",
+   "commentaire": "",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "215",
+   "libelle": "Description matérielle",
+   "regle_brute": "NON sauf lot 2, 3, 4 et 8",
+   "commentaire": "Avons commencé à développer les abréviations conformément à RDA, ce que ne fait pas encore la BNF.Enrichissements manuels aussi pour les docs mais plus ponctuels. Tant pis, risque de perte d’info minime par rapport au gain pour les vieilles notices. Pour les abréviations, il y aura toujours moyen de",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "garder_local",
+    "6": "garder_local",
+    "7": "garder_local",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "225",
+   "libelle": "Collection",
+   "regle_brute": "NON sauf lots 2, 3 et 4",
+   "commentaire": "Travail maison sur les séries. Actuellement, zone protégée. Mais je veux bien une màj BnF pour les collections, notamment documentaires adultes (pas jeunesse car Julie fait travail reprise)",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "garder_local",
+    "6": "garder_local",
+    "7": "garder_local",
+    "8": "garder_local"
+   }
+  },
+  {
+   "zone": "230",
+   "libelle": "Ressources électroniques",
+   "regle_brute": "OUI sauf lot 1",
+   "commentaire": "non utilisé à ma connaissance ni chez nous ni à la BnF : ne concerne pas les ressources sur le web ? Mais s’il y a, je prends",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "231",
+   "libelle": "Fichiers numériques (zone provisoire)",
+   "regle_brute": "OUI sauf lot 1",
+   "commentaire": "non utilisé à ma connaissance ni chez nous ni à la BnF : concerne les ressources sur le web ? Mais s’il y a, je prends",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "251",
+   "libelle": "Organisation de la ressource",
+   "regle_brute": "OUI sauf lot 1",
+   "commentaire": "Zone IFLA : pour les recueils factices ??? Jamais vu à la BnF. Ne concerne pas la lecture publique. Voir avec le patrimoine.",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "260",
+   "libelle": "Ressources numismatiques",
+   "regle_brute": "OUI sauf lot 1",
+   "commentaire": "ne concerne pas la lecture publique. Voir avec le patrimoine.",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "283",
+   "libelle": "Type de support",
+   "regle_brute": "OUI sauf lot 1",
+   "commentaire": "Idem que la 203 pour les 181-182. La 283 développe le code utilisé en 183.",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "3XX",
+   "libelle": "Notes",
+   "regle_brute": "OUI sauf lot 1",
+   "commentaire": "pas utilisées en interne et assez peu à la BnF mais toute info BnF est bonne à prendre. Voir réflexions et exceptions ci-dessous",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "300",
+   "libelle": "Note générale",
+   "regle_brute": "OUI sauf lots 1, 5, 6 et 7",
+   "commentaire": "Gros travail de plus-value sur les séries fictions, pas envie de perdre ces infos. Pour les séries docs, a priori, je n’ai retravaillé que des notices récentes qui avaient déjà des 300 Biblio, index, etc. donc, pas grave si on ne récupère pas ces 300 de la BNF. Par contre, pour les autres docus, je ",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "garder_local",
+    "6": "garder_local",
+    "7": "garder_local",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "301",
+   "libelle": "Note sur les identifiants",
+   "regle_brute": "NON",
+   "commentaire": "a priori, infos inutiles pour nous",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "garder_local",
+    "3": "garder_local",
+    "4": "garder_local",
+    "5": "garder_local",
+    "6": "garder_local",
+    "7": "garder_local",
+    "8": "garder_local"
+   }
+  },
+  {
+   "zone": "302",
+   "libelle": "Note sur les informations codées",
+   "regle_brute": "OUI sauf lot 1",
+   "commentaire": "Utilisée seulement pour DVD mais lot DVD exclu. Mention de langue pour les langues originales en 300",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "307",
+   "libelle": "Note sur la description matérielle",
+   "regle_brute": "NON",
+   "commentaire": "Sens de lecture japonaisNon utilisé pour préciser FALC, TAC, DYS mais serait bien",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "garder_local",
+    "3": "garder_local",
+    "4": "garder_local",
+    "5": "garder_local",
+    "6": "garder_local",
+    "7": "garder_local",
+    "8": "garder_local"
+   }
+  },
+  {
+   "zone": "316",
+   "libelle": "Note sur l’exemplaire",
+   "regle_brute": "NON",
+   "commentaire": "car infos propres à notre bibliothèque (patrimoine surtout) + demande expresse de la Fondation Hélène Roussel",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "garder_local",
+    "3": "garder_local",
+    "4": "garder_local",
+    "5": "garder_local",
+    "6": "garder_local",
+    "7": "garder_local",
+    "8": "garder_local"
+   }
+  },
+  {
+   "zone": "317",
+   "libelle": "Note sur la provenance",
+   "regle_brute": "NON",
+   "commentaire": "car infos propres à notre bibliothèque (ex : don Ferrand, don de l’auteur, acquisition gratuite Éole AVH...) + demande expresse de la Fondation Hélène Roussel. Idem pour le patrimoine",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "garder_local",
+    "3": "garder_local",
+    "4": "garder_local",
+    "5": "garder_local",
+    "6": "garder_local",
+    "7": "garder_local",
+    "8": "garder_local"
+   }
+  },
+  {
+   "zone": "321",
+   "libelle": "Note CNLJ : citation dans la RLPE",
+   "regle_brute": "NON sauf lots 3 et 4",
+   "commentaire": "Ne concerne que jeunesse et ado. Travail de reprise récent pour les notices où note déjà existante : Voir avec la jeunesse- RLPE développé si besoin- RLPE sans sélection annuelle > suppression- RLPE avec sélection annuelle > ajout $b annéeSerait dommage de ruiner tout ce travail et d’avoir à le refa",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "garder_local",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "garder_local",
+    "6": "garder_local",
+    "7": "garder_local",
+    "8": "garder_local"
+   }
+  },
+  {
+   "zone": "327",
+   "libelle": "Note de contenu",
+   "regle_brute": "OUI sauf lots 1 et 4",
+   "commentaire": "Pas sûre que notices BnF bien détaillées à ce niveau pour les CD et DVD. En tout cas, même si c’est imparfait chez nous, il y a sûrement plus d’infos qu’à la BnF. Idem pour les partitions (après, risque minime car très peu partitions à la BnF)+ protéger zone pour livres tactiles+ demande expression ",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "garder_local",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "328",
+   "libelle": "Note de thèse",
+   "regle_brute": "OUI sauf lot 1",
+   "commentaire": "a priori, si thèse originale non publiée, y aura pas d’ISBN et donc pas de notice BNF. Si thèse publiée, alors notice BNF correcte",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "329",
+   "libelle": "Avis CNLJ",
+   "regle_brute": "OUI sauf lot 1",
+   "commentaire": "Ne concerne que jeunesse et ado. Travail de reprise récent pour les notices où note déjà existante : Voir avec la jeunesse- fusion ou suppression doublon si plusieurs 329 : tâche manuelle, pas possible lot màj- développement des avis codés : dommage d’écraser ce travail mais si màj possible alors ta",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "330",
+   "libelle": "Résumé",
+   "regle_brute": "NON",
+   "commentaire": "Si existe déjà 1 résumé (Electre ou BNF), le garder tel quel. Vieilles notices sans résumé mais pas de résumé non plus à la BnF donc autant protéger cette zone sans écrasement BnF. Peut-être que dans le futur SIGB, je pourrai faire un lot de notices sans résumé et faire un enrichissement ciblé 330 d",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "garder_local",
+    "3": "garder_local",
+    "4": "garder_local",
+    "5": "garder_local",
+    "6": "garder_local",
+    "7": "garder_local",
+    "8": "garder_local"
+   }
+  },
+  {
+   "zone": "333",
+   "libelle": "Type de public",
+   "regle_brute": "OUI",
+   "commentaire": "Surtout pour le CNLJ, parfois sous forme code mais possible de le développer par mise à jour globale (actuellement, màj régulières par Lauriane)",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "334",
+   "libelle": "Note sur les récompenses",
+   "regle_brute": "OUI",
+   "commentaire": "Pour les DVD RDM, RDM plus complet que BNF",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "345",
+   "libelle": "Note sur les modalités d’acquisition",
+   "regle_brute": "OUI",
+   "commentaire": "seulement utilisée par Electre en $b pour l’EAN et aussi par Colaco et l’Adav : faudrait basculer tous les 345 des CD/DVD en 073, d’ailleurs avant la migration. Zone intéressante pour les CD/DVD",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "371",
+   "libelle": "Note sur les droits d’accès et d’utilisation",
+   "regle_brute": "NON",
+   "commentaire": "utilisé seulement pour le PnB. Pour DVD, note en 300. Zone utilisée aussi au patrimoine ?",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "garder_local",
+    "3": "garder_local",
+    "4": "garder_local",
+    "5": "garder_local",
+    "6": "garder_local",
+    "7": "garder_local",
+    "8": "garder_local"
+   }
+  },
+  {
+   "zone": "4XX",
+   "libelle": "Liens avec d’autres notices",
+   "regle_brute": "OUI",
+   "commentaire": "voir réflexions et exceptions ci-dessous. Voir Céline et Laurence pour la presse",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "410",
+   "libelle": "Titre de collection",
+   "regle_brute": "OUI sauf lots 1, 7 et 8",
+   "commentaire": "Ajouts manuels pour certaines collections Docs jeunesse et aussi en séries fiction si besoin",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "garder_local",
+    "8": "garder_local"
+   }
+  },
+  {
+   "zone": "461",
+   "libelle": "Titre d’ensemble",
+   "regle_brute": "OUI sauf lots 1 et 7",
+   "commentaire": "Travail sur les titres de série en 200 et 225 et 461. En 461, serait bien d’avoir le $0 avec n° autorité BnF ?",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "garder_local",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "464",
+   "libelle": "Partie composante",
+   "regle_brute": "NON sauf lot 3",
+   "commentaire": "Après vérification, c’est très rare que BnF ait les 464 pour la Pléïade, les intégrales (BnF privilégie 327), les séries TV… Donc, zone à protéger, entre rien et pas grand-chose, je préfère garder notre pas grand-chose",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "garder_local",
+    "3": "ecraser_bnf",
+    "4": "garder_local",
+    "5": "garder_local",
+    "6": "garder_local",
+    "7": "garder_local",
+    "8": "garder_local"
+   }
+  },
+  {
+   "zone": "46X / 48X",
+   "libelle": "Cas des recueils",
+   "regle_brute": "OUI sauf lot 1",
+   "commentaire": "Particularité côté Patrimoine dans le cas des recueils factices : particularités d’exemplaire BnF ≠ exemplaires de la bibliothèque centrale",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "5XX",
+   "libelle": "Titres associés",
+   "regle_brute": "OUI sauf lot 1",
+   "commentaire": "voir réflexions et exceptions ci-dessous. Voir Céline et Laurence pour la presse",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "503",
+   "libelle": "Titre de forme",
+   "regle_brute": "OUI sauf lot 1",
+   "commentaire": "catalogues d’exposition, thèses : a priori, on est moins complet et correct que la BnF, non ? Voir côté Patrimoine sinon",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "517",
+   "libelle": "Autre variante de titre",
+   "regle_brute": "OUI sauf lot 1 et 7",
+   "commentaire": "Oui sauf pour les séries : je reprends le 200 $i en 517 au cas où dans le futur SIGB, le titre de tome ne ressorte pas en recherche titre.",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "garder_local",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "518",
+   "libelle": "Graphie moderne du titre",
+   "regle_brute": "OUI sauf lot 1",
+   "commentaire": "ne concerne pas la lecture publique.",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "541",
+   "libelle": "Titre traduit par le catalogueur",
+   "regle_brute": "NON",
+   "commentaire": "ne concerne que les langues étrangères mais pas de problème à protéger cette zone systématiquement",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "garder_local",
+    "3": "garder_local",
+    "4": "garder_local",
+    "5": "garder_local",
+    "6": "garder_local",
+    "7": "garder_local",
+    "8": "garder_local"
+   }
+  },
+  {
+   "zone": "6XX",
+   "libelle": "Indexation matière et de l’historique bibliogr.",
+   "regle_brute": "OUI",
+   "commentaire": "voir réflexions et exceptions ci-dessous",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "600-608",
+   "libelle": "Sujet non commun – nom géographique – forme et genre",
+   "regle_brute": "NON sauf lots 2, 3, 4 et 8",
+   "commentaire": "Travail d’ajout pour les fictions, surtout séries et aussi un peu en jeunesse. Et puis, côté BnF, ils ne mettent pas de sujets pour les fictions, donc, on ne perd rien si y en a pas ?Côté DVD, CD et dvd docs : ajouts manuelsQuelques enrichissements côtés documentaires adultes et jeunesse… Mais mieux",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "garder_local",
+    "6": "garder_local",
+    "7": "garder_local",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "610",
+   "libelle": "Indexation libre",
+   "regle_brute": "NON",
+   "commentaire": "Zone BnF supprimée systématiquement au Patrimoine.Zone maison avec projet de travail thésaurus maison en cours. Même si pas exploitable en l’état, ne pas les écraser !!!!",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "garder_local",
+    "3": "garder_local",
+    "4": "garder_local",
+    "5": "garder_local",
+    "6": "garder_local",
+    "7": "garder_local",
+    "8": "garder_local"
+   }
+  },
+  {
+   "zone": "620",
+   "libelle": "Ville d’édition",
+   "regle_brute": "OUI sauf lot 1",
+   "commentaire": "Ne concerne pas la lecture publique.",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "676",
+   "libelle": "Indice Dewey",
+   "regle_brute": "OUI",
+   "commentaire": "Depuis 2025, option de corriger la Dewey BnF par notre Dewey maison pour les stats mais c’est dû à Sierra qui fait stats sur Dewey notice bib et non sur la cote exemplaire. A priori, futur SIGB ne posera pas ce problème donc, inutile de protéger nos modifs",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "680",
+   "libelle": "Indice Bibliothèque Congrès",
+   "regle_brute": "NON",
+   "commentaire": "Suppression systématique côté Patrimoine. Pas d’intérêt pour lecture publique, Dewey nous suffit",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "garder_local",
+    "3": "garder_local",
+    "4": "garder_local",
+    "5": "garder_local",
+    "6": "garder_local",
+    "7": "garder_local",
+    "8": "garder_local"
+   }
+  },
+  {
+   "zone": "686",
+   "libelle": "Autres classifications",
+   "regle_brute": "NON",
+   "commentaire": "Classement BnF : infos pas utile pour nous, la Dewey nous suffitCodes Electre : aucun intérêt pour nous car présentés sous forme de code. Possible les supprimer par màj globale avant migrationClassification Musique (mais cotes maison ne la suivent pas du tout) mais PCDM de Gam et RDM plus intéressan",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "garder_local",
+    "3": "garder_local",
+    "4": "garder_local",
+    "5": "garder_local",
+    "6": "garder_local",
+    "7": "garder_local",
+    "8": "garder_local"
+   }
+  },
+  {
+   "zone": "7XX",
+   "libelle": "Responsabilité",
+   "regle_brute": "OUI sauf lots 1, 5, 6 et 7",
+   "commentaire": "Intérêt BnF : autorités à jour alors que pas le cas chez nous.. Bénéfice certain  pour compléter nos vieilles notices où manquent plusieurs responsabilités secondaires, voire même principalesInconvénient BnF : avons parfois rajouté des auteurs (traducteur, préfacier, coloristes) non mentionnés à la ",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "garder_local",
+    "6": "garder_local",
+    "7": "garder_local",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "700",
+   "libelle": "",
+   "regle_brute": "OUI sauf lot 1",
+   "commentaire": "Particularité Patrimoine pour le code fonction 160 à changer en 610 conformément à RDA). Lot Livres anciens à définir côté patrimoine ou mise à jour dans futur SIGB ?",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "703",
+   "libelle": "",
+   "regle_brute": "NON",
+   "commentaire": "Particularité Patrimoine pour certains codes fonctions 020, 390, etc : basculer ces 702 en 703 conformément à RDA).",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "garder_local",
+    "3": "garder_local",
+    "4": "garder_local",
+    "5": "garder_local",
+    "6": "garder_local",
+    "7": "garder_local",
+    "8": "garder_local"
+   }
+  },
+  {
+   "zone": "713",
+   "libelle": "",
+   "regle_brute": "NON",
+   "commentaire": "Particularité Patrimoine",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "garder_local",
+    "3": "garder_local",
+    "4": "garder_local",
+    "5": "garder_local",
+    "6": "garder_local",
+    "7": "garder_local",
+    "8": "garder_local"
+   }
+  },
+  {
+   "zone": "8XX",
+   "libelle": "Données internationales et locales",
+   "regle_brute": "NON",
+   "commentaire": "a priori, pas utilisées à la BnF et si oui, ne concernent que la BnF",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "garder_local",
+    "3": "garder_local",
+    "4": "garder_local",
+    "5": "garder_local",
+    "6": "garder_local",
+    "7": "garder_local",
+    "8": "garder_local"
+   }
+  },
+  {
+   "zone": "801",
+   "libelle": "Source de catalogage",
+   "regle_brute": "OUI sauf lot 1",
+   "commentaire": "Particularités Patrimoine mais aucun problème pour la lecture publique",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "ecraser_bnf",
+    "3": "ecraser_bnf",
+    "4": "ecraser_bnf",
+    "5": "ecraser_bnf",
+    "6": "ecraser_bnf",
+    "7": "ecraser_bnf",
+    "8": "ecraser_bnf"
+   }
+  },
+  {
+   "zone": "856",
+   "libelle": "Adresse electronique et mode d’accès",
+   "regle_brute": "NON",
+   "commentaire": "En lecture publique, utilisé pour renvoi vers la bibliothèque numérique. Particularités Patrimoine pour renvoi vers Gallica",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "garder_local",
+    "3": "garder_local",
+    "4": "garder_local",
+    "5": "garder_local",
+    "6": "garder_local",
+    "7": "garder_local",
+    "8": "garder_local"
+   }
+  },
+  {
+   "zone": "9XX",
+   "libelle": "Notes locales diverses / Données sur l’exemplaire",
+   "regle_brute": "NON",
+   "commentaire": "Actuellement, seuls quelques zones maison, sinon surtout zones Electre, non conservées après écrasement BnF. Infos BnF locales ne nous intéressent pas. Protéger totalité zones 9XX",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "garder_local",
+    "3": "garder_local",
+    "4": "garder_local",
+    "5": "garder_local",
+    "6": "garder_local",
+    "7": "garder_local",
+    "8": "garder_local"
+   }
+  },
+  {
+   "zone": "956",
+   "libelle": "URL vignette Electre / RDM",
+   "regle_brute": "NON",
+   "commentaire": "Zone Electre 856 basculée en 956 par mise à jour régulière d’Edith. Mais question : zone toujours utile avec les nouveaux API Electre, voire même les API BNF (j’y connais rien, voir avec Stéphane A.) ?",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "garder_local",
+    "3": "garder_local",
+    "4": "garder_local",
+    "5": "garder_local",
+    "6": "garder_local",
+    "7": "garder_local",
+    "8": "garder_local"
+   }
+  },
+  {
+   "zone": "969",
+   "libelle": "Note Electre Infos panier de commande (libellé, date)",
+   "regle_brute": "NON",
+   "commentaire": "actuellement, zone non protégée mais intéressant d’avoir cette info direct dans la notice. Bon, c’est sûr que si on la protège maintenant, cela ne fera pas beaucoup d’historique mais ça peut être une bonne idée, surtout si un jour, on quitte Electre et qu’on n’a plus d’accès à notre historique de pa",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "garder_local",
+    "3": "garder_local",
+    "4": "garder_local",
+    "5": "garder_local",
+    "6": "garder_local",
+    "7": "garder_local",
+    "8": "garder_local"
+   }
+  },
+  {
+   "zone": "992",
+   "libelle": "Note locale Fonds régional",
+   "regle_brute": "NON",
+   "commentaire": "seul fonds régional concerné mais inutile faire un lot à part, se contenter de protéger cette zone systématiquement",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "garder_local",
+    "3": "garder_local",
+    "4": "garder_local",
+    "5": "garder_local",
+    "6": "garder_local",
+    "7": "garder_local",
+    "8": "garder_local"
+   }
+  },
+  {
+   "zone": "999",
+   "libelle": "Note versement CCFR",
+   "regle_brute": "NON",
+   "commentaire": "En lecture publique, concerne principalement fonds régional (+ le fonds Legs Aubry mais géré par Patrimoine) mais inutile faire un lot à part, se contenter de protéger cette zone systématiquement)",
+   "action_par_lot": {
+    "1": "garder_local",
+    "2": "garder_local",
+    "3": "garder_local",
+    "4": "garder_local",
+    "5": "garder_local",
+    "6": "garder_local",
+    "7": "garder_local",
+    "8": "garder_local"
+   }
+  }
+ ]
+}

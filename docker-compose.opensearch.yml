@@ -1,0 +1,37 @@
+# Second moteur d'index central, pour les établissements dont le volume dépasse ce que le
+# premier tient confortablement. Il n'est monté qu'à la demande, afin qu'une installation
+# ordinaire n'en porte ni la mémoire ni la maintenance. Hors de la démonstration : la
+# limite `ulimits` que réclame ce moteur n'entre pas dans la liste blanche de la porte de
+# déploiement.
+#   docker compose -f docker-compose.yml -f docker-compose.opensearch.yml up -d
+services:
+  opensearch:
+    image: opensearchproject/opensearch:2.13.0
+    container_name: quadrisigb-opensearch
+    restart: always
+    user: "1000:1000"
+    init: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      - discovery.type=single-node
+      - bootstrap.memory_lock=true
+      - OPENSEARCH_JAVA_OPTS=-Xms1g -Xmx1g
+      - DISABLE_INSTALL_DEMO_CONFIG=true
+      - DISABLE_SECURITY_PLUGIN=true
+    ulimits:
+      memlock: { soft: -1, hard: -1 }
+      nofile: { soft: 65536, hard: 65536 }
+    volumes:
+      - ${QS_VOLUME_OPENSEARCH:-opensearch_data}:/usr/share/opensearch/data
+    ports:
+      - "127.0.0.1:8567:9200"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:9200/_cluster/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+
+volumes:
+  opensearch_data:

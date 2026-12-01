@@ -1,0 +1,7 @@
+DEFAULT kiosk
+PROMPT 0
+TIMEOUT 30
+
+LABEL kiosk
+  KERNEL vmlinuz
+  APPEND initrd=initramfs.img boot=live fetch=http://@IP@/kiosk/filesystem.squashfs ip=dhcp quiet

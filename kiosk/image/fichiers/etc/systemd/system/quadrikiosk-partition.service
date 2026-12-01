@@ -1,0 +1,12 @@
+[Unit]
+Description=Partition du secret du poste public
+After=systemd-udevd.service local-fs.target
+Before=getty@tty1.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/bin/kiosk-partition
+
+[Install]
+WantedBy=multi-user.target

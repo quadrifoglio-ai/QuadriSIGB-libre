@@ -1,0 +1,23 @@
+#!/bin/bash
+# Bureau du poste public : lancé par ~/.xinitrc, il garde l'écran de session ouvert.
+# Chaque fin de session tue Chromium : la boucle repart alors d'un profil vide.
+set -u
+
+. /etc/quadrikiosk/kiosk.conf
+PROFIL=/run/user/1000/chromium
+
+setxkbmap fr
+xset s off -dpms
+unclutter --timeout 3 &
+tint2 &
+/usr/local/bin/kiosk-launcher &
+
+while true; do
+  rm -rf "$PROFIL"
+  chromium \
+    --user-data-dir="$PROFIL" \
+    --app="$KIOSK_SERVER/poste-public" \
+    --start-maximized --no-first-run --noerrdialogs --disable-translate \
+    --disable-session-crashed-bubble --disable-infobars --password-store=basic
+  sleep 1
+done

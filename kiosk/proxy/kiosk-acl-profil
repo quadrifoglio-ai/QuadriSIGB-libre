@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""Assistant de Squid : autorise ou refuse une destination selon le profil appliqué au poste.
+
+Squid écrit « ip domaine » sur l'entrée ; l'assistant répond OK ou ERR. Le profil vient
+de la route /api/kiosk/postes-config : un enfant reste filtré sur un poste adulte tant
+que dure sa session. Un poste non déclaré n'obtient rien. Si le SIGB ne répond plus,
+la dernière configuration lue continue de s'appliquer.
+"""
+import json
+import os
+import sys
+import time
+import urllib.request
+from urllib.parse import urlsplit
+
+CONF = os.environ.get("KIOSK_CONF", "/etc/quadrikiosk/kiosk.conf")
+LISTES = os.environ.get("KIOSK_LISTES", "/var/lib/quadrikiosk/listes")
+FRAICHEUR = 20
+
+
+class Filtre:
+    def __init__(self, charger_postes, dossier_listes=LISTES, hote_catalogue=""):
+        self.charger_postes = charger_postes
+        self.dossier = dossier_listes
+        self.hote_catalogue = hote_catalogue
+        self.postes = {}
+        self.lu_a = 0.0
+        self.listes = {}
+
+    def _postes(self) -> dict:
+        if time.monotonic() - self.lu_a > FRAICHEUR or not self.postes:
+            try:
+                self.postes = {p["adresse_ip"]: p for p in self.charger_postes()}
+                self.lu_a = time.monotonic()
+            except Exception as erreur:
+                print(f"kiosk-acl-profil : configuration illisible : {erreur}", file=sys.stderr)
+        return self.postes
+
+    def _liste(self, categorie: str) -> set:
+        if categorie not in self.listes:
+            domaines = set()
+            try:
+                with open(f"{self.dossier}/{categorie}/domains", encoding="utf-8", errors="ignore") as fichier:
+                    domaines = {ligne.strip().lower() for ligne in fichier if ligne.strip()}
+            except OSError:
+                print(f"kiosk-acl-profil : liste absente : {categorie}", file=sys.stderr)
+            self.listes[categorie] = domaines
+        return self.listes[categorie]
+
+    def autorise(self, ip: str, domaine: str) -> bool:
+        poste = self._postes().get(ip)
+        if not poste:
+            return False
+        domaine = domaine.lower().rstrip(".")
+        if poste.get("catalogue_seul"):
+            return bool(self.hote_catalogue) and domaine == self.hote_catalogue
+        morceaux = domaine.split(".")
+        suffixes = {".".join(morceaux[i:]) for i in range(len(morceaux))}
+        return not any(suffixes & self._liste(c) for c in poste.get("categories", []))
+
+
+def lire_conf() -> dict:
+    valeurs = {}
+    with open(CONF, encoding="utf-8") as fichier:
+        for ligne in fichier:
+            if "=" in ligne and not ligne.startswith("#"):
+                cle, valeur = ligne.rstrip("\n").split("=", 1)
+                valeurs[cle] = valeur
+    return valeurs
+
+
+def principal() -> int:
+    conf = lire_conf()
+
+    def charger():
+        requete = urllib.request.Request(conf["KIOSK_SERVER"] + "/api/kiosk/postes-config",
+                                         headers={"X-Kiosk-Filtrage": conf["KIOSK_CLE_FILTRAGE"]})
+        with urllib.request.urlopen(requete, timeout=5) as reponse:
+            return json.load(reponse)
+
+    filtre = Filtre(charger, hote_catalogue=urlsplit(conf["KIOSK_SERVER"]).hostname or "")
+    for ligne in sys.stdin:
+        morceaux = ligne.split()
+        verdict = len(morceaux) >= 2 and filtre.autorise(morceaux[0], morceaux[1])
+        sys.stdout.write("OK\n" if verdict else "ERR\n")
+        sys.stdout.flush()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(principal())

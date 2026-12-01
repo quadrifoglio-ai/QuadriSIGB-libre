@@ -1,0 +1,13 @@
+# Écrit par installer-serveur-pxe.sh : sert le système des postes sur leur sous-réseau seulement.
+server {
+    listen @IP@:80;
+    server_name _;
+    location /kiosk/ {
+        alias @DOSSIER@/www/;
+        autoindex off;
+        sendfile on;
+    }
+    location / {
+        return 404;
+    }
+}

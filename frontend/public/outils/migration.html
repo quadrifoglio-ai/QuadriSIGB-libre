@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuadriSIGB : Spécification de reprise de données</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: #F0EFEB;
+    color: #1a1a1a;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  :root {
+    --gold:     #D2961F;
+    --gold-lt:  #F5E9C8;
+    --dark:     #222222;
+    --mid:      #555555;
+    --light:    #F7F7F5;
+    --border:   #E5E5E0;
+  }
+
+  /* ── TOOLBAR ── */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--dark);
+    color: #fff;
+    padding: 12px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+  }
+  .toolbar-title {
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.3px;
+  }
+  .toolbar-actions { display: flex; gap: 10px; }
+  .btn {
+    padding: 8px 20px;
+    border: none;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-gold { background: var(--gold); color: #fff; }
+  .btn-gold:hover { background: #b8800a; }
+  .btn-outline { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+  .btn-outline:hover { border-color: #fff; }
+
+  /* ── PAGE ── */
+  .page {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 52px 52px 80px;
+    background: #fff;
+    min-height: 100vh;
+  }
+
+  /* ── EN-TÊTE ── */
+  .doc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 40px;
+  }
+  .doc-header img { height: 96px; width: auto; }
+  .doc-header-right {
+    text-align: right;
+    font-size: 0.82rem;
+    color: var(--mid);
+    line-height: 1.65;
+  }
+  .doc-header-right strong {
+    color: var(--dark);
+    font-weight: 700;
+    display: block;
+    margin-bottom: 2px;
+    font-size: 0.88rem;
+  }
+
+  /* ── TITRE ── */
+  .doc-title { margin-bottom: 10px; }
+  .doc-title h1 {
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: var(--dark);
+    letter-spacing: -0.3px;
+    line-height: 1.2;
+  }
+
+  hr.gold {
+    border: none;
+    border-top: 2px solid var(--gold);
+    margin: 14px 0 16px;
+  }
+
+  .doc-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    font-size: 0.82rem;
+    color: var(--mid);
+    margin-bottom: 4px;
+  }
+  .doc-meta span strong { color: var(--dark); font-weight: 600; }
+
+  /* ── SECTIONS ── */
+  .section { margin-bottom: 42px; }
+  .section h2 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--dark);
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 14px;
+  }
+  .section h2 .num { color: var(--gold); font-weight: 800; min-width: 24px; }
+  .section h3 {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin: 18px 0 7px;
+  }
+  .section p {
+    font-size: 0.9rem;
+    color: #2a2a2a;
+    text-align: justify;
+    margin-bottom: 10px;
+  }
+  .section ul, .section ol { padding-left: 18px; margin: 6px 0 12px; }
+  .section li { font-size: 0.9rem; color: #2a2a2a; padding: 2px 0; line-height: 1.65; }
+  .section li strong { color: var(--dark); }
+
+  /* ── TABLEAUX ── */
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+  thead tr { background: var(--dark); color: #fff; }
+  thead th { padding: 9px 13px; text-align: left; font-weight: 600; font-size: 0.78rem; letter-spacing: 0.3px; }
+  tbody tr { border-bottom: 1px solid var(--border); }
+  tbody tr:nth-child(even) { background: var(--light); }
+  td { padding: 9px 13px; color: #2a2a2a; vertical-align: middle; }
+
+  /* ── NOTES ── */
+  .note {
+    border-left: 3px solid var(--gold);
+    background: var(--gold-lt);
+    padding: 11px 15px;
+    font-size: 0.86rem;
+    color: #4a3500;
+    margin: 12px 0;
+  }
+  .note-neutral {
+    border-left: 3px solid var(--border);
+    background: var(--light);
+    padding: 11px 15px;
+    font-size: 0.86rem;
+    color: var(--mid);
+    margin: 12px 0;
+  }
+  .note-red {
+    border-left: 3px solid #DC2626;
+    background: #FEF2F2;
+    padding: 11px 15px;
+    font-size: 0.86rem;
+    color: #7F1D1D;
+    margin: 12px 0;
+  }
+
+  /* ── FORMULAIRE ── */
+  .field {
+    border: none;
+    border-bottom: 1px dashed var(--gold);
+    background: #FFFBF0;
+    padding: 4px 8px;
+    font-family: inherit;
+    font-size: 0.86rem;
+    color: var(--dark);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .field:focus { border-bottom-color: var(--dark); background: #FFF8E0; }
+  .field-sm { width: 120px; }
+  .field-md { width: 200px; }
+  .field-lg { width: 100%; }
+  .field-area {
+    border: 1px dashed var(--gold);
+    background: #FFFBF0;
+    padding: 10px 14px;
+    font-family: inherit;
+    font-size: 0.86rem;
+    color: var(--dark);
+    outline: none;
+    width: 100%;
+    min-height: 60px;
+    resize: vertical;
+    border-radius: 4px;
+    margin: 8px 0;
+  }
+  .field-area:focus { border-color: var(--dark); background: #FFF8E0; }
+
+  /* ── CHECKBOX CUSTOM ── */
+  .check-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .check-row:last-child { border: none; }
+  .check-row input[type="checkbox"] {
+    flex-shrink: 0;
+    width: 16px; height: 16px;
+    margin-top: 3px;
+    accent-color: var(--gold);
+  }
+
+  /* ── BOUTONS LIGNES ── */
+  .add-row-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 8px;
+    padding: 5px 14px;
+    border: 1px dashed var(--gold);
+    background: #FFFBF0;
+    color: var(--gold);
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.15s;
+  }
+  .add-row-btn:hover { background: var(--gold-lt); }
+  .del-row-btn {
+    background: none;
+    border: none;
+    color: #DC2626;
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 2px 6px;
+    opacity: 0.5;
+    transition: opacity 0.15s;
+  }
+  .del-row-btn:hover { opacity: 1; }
+
+  /* ── FOOTER ── */
+  .doc-footer {
+    text-align: center;
+    color: #aaa;
+    font-size: 0.75rem;
+    margin-top: 60px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── IMPRESSION ── */
+  @media print {
+    body { background: #fff; }
+    .toolbar { display: none !important; }
+    .page { padding: 30px 40px 50px; max-width: none; box-shadow: none; }
+    .add-row-btn, .del-row-btn { display: none !important; }
+    .field, .field-area {
+      border: none !important;
+      background: transparent !important;
+      padding: 0;
+    }
+    .field:empty::after, .field-area:empty::after {
+      content: '';
+      color: #ccc;
+    }
+    .section { break-inside: avoid; }
+    table { font-size: 9pt; }
+  }
+
+  /* ── PDF MODE ── */
+  body.pdf-mode .toolbar { display: none !important; }
+  body.pdf-mode .add-row-btn,
+  body.pdf-mode .del-row-btn { display: none !important; }
+  body.pdf-mode .field {
+    border: none;
+    background: transparent;
+    padding: 0;
+    min-width: 0;
+  }
+  body.pdf-mode .field-area {
+    border: none;
+    background: transparent;
+    padding: 0;
+    min-height: 0;
+  }
+  body.pdf-mode .page { padding: 20px 30px 40px; }
+
+  /* ── SIGNATURES ── */
+  .sig-grid { display: flex; gap: 40px; margin-top: 24px; }
+  .sig-block { flex: 1; }
+  .sig-line { height: 60px; border-bottom: 1px solid var(--border); margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<!-- TOOLBAR -->
+<div class="toolbar">
+  <div class="toolbar-title">Spécification de reprise de données</div>
+  <div class="toolbar-actions">
+    <button class="btn btn-outline" onclick="resetForm()">Réinitialiser</button>
+    <button class="btn btn-outline" onclick="saveLocal()">Sauvegarder brouillon</button>
+    <button class="btn btn-gold" onclick="generatePDF()">Générer PDF</button>
+  </div>
+</div>
+
+<div class="page" id="document">
+
+  <!-- EN-TÊTE -->
+  <div class="doc-header">
+    <img src="data:image/png;base64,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" alt="Quadrifoglio">
+    <div class="doc-header-right">
+      <strong>Quadrifoglio</strong>
+      Solutions d'optimisation<br>
+      pour bibliothèques<br>
+      contact@quadrifoglio.ai
+    </div>
+  </div>
+
+  <!-- TITRE -->
+  <div class="doc-title">
+    <h1>Spécification de reprise de données</h1>
+  </div>
+  <hr class="gold">
+  <div class="doc-meta">
+    <span><strong>Référence :</strong> QS-MIG-SPEC</span>
+    <span><strong>Version :</strong> 1.0</span>
+    <span><strong>Date :</strong> <input class="field field-sm" data-key="meta_date" placeholder="jj/mm/aaaa"></span>
+  </div>
+
+  <!-- MÉTADONNÉES CLIENT -->
+  <div style="margin: 28px 0; padding: 18px 22px; background: var(--light); border: 1px solid var(--border); border-radius: 4px;">
+    <table style="background: transparent;">
+      <tbody>
+        <tr><td style="width:220px;"><strong>Client</strong></td><td><input class="field field-lg" data-key="client_nom" placeholder="Nom de la collectivité"></td></tr>
+        <tr><td><strong>Interlocuteur</strong></td><td><input class="field field-lg" data-key="client_contact" placeholder="Nom, fonction"></td></tr>
+        <tr><td><strong>Email / Téléphone</strong></td><td><input class="field field-lg" data-key="client_email" placeholder="Coordonnées"></td></tr>
+        <tr><td><strong>SIGB actuel</strong></td><td><input class="field field-lg" data-key="sigb_actuel" placeholder="Nom et version du SIGB"></td></tr>
+        <tr><td><strong>Hébergement actuel</strong></td><td>
+          <select class="field field-md" data-key="hebergement">
+            <option value=""> : Choisir : </option>
+            <option value="Local (serveur sur site)">Local (serveur sur site)</option>
+            <option value="Hébergé chez le prestataire">Hébergé chez le prestataire</option>
+            <option value="SaaS">SaaS</option>
+            <option value="Autre">Autre</option>
+          </select>
+        </td></tr>
+        <tr><td><strong>Mise en production souhaitée</strong></td><td><input class="field field-sm" data-key="date_mep" placeholder="jj/mm/aaaa"></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SECTION 1 : PÉRIMÈTRE -->
+  <div class="section" id="s1">
+    <h2><span class="num">1.</span> Périmètre de la reprise</h2>
+    <p>Ce document définit le périmètre, les formats et les responsabilités pour la migration des données depuis le SIGB actuel vers QuadriSIGB. Il est complété conjointement par le client et Quadrifoglio lors de la phase de cadrage.</p>
+
+    <h3>1.1 Réseau et sites</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Code site</th><th>Nom</th><th>Adresse</th><th>Remarques</th><th style="width:32px;"></th></tr></thead>
+        <tbody id="sites-body">
+          <tr>
+            <td><input class="field" style="width:80px;" placeholder="CEN"></td>
+            <td><input class="field field-md" placeholder="Médiathèque Centrale"></td>
+            <td><input class="field field-md" placeholder="Adresse"></td>
+            <td><input class="field" style="width:120px;" placeholder=""></td>
+            <td><button class="del-row-btn" onclick="delRow(this)" title="Supprimer">&times;</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <button class="add-row-btn" onclick="addSiteRow()">+ Ajouter un site</button>
+
+    <h3>1.2 Données incluses dans la reprise</h3>
+    <div class="check-row"><input type="checkbox" data-key="incl_notices" checked><span><strong>Notices bibliographiques</strong> : catalogue complet</span></div>
+    <div class="check-row"><input type="checkbox" data-key="incl_exemplaires" checked><span><strong>Exemplaires</strong> : inventaire physique, codes-barres, cotes, localisations</span></div>
+    <div class="check-row"><input type="checkbox" data-key="incl_usagers" checked><span><strong>Usagers</strong> : fichier lecteurs avec coordonnées et abonnements</span></div>
+    <div class="check-row"><input type="checkbox" data-key="incl_prets" checked><span><strong>Prêts en cours</strong> : prêts non rendus au jour de la bascule</span></div>
+    <div class="check-row"><input type="checkbox" data-key="incl_resas"><span><strong>Réservations</strong> : réservations en attente</span></div>
+    <div class="check-row"><input type="checkbox" data-key="incl_histo"><span><strong>Historique des prêts</strong> : emprunts rendus (si conservé et souhaité)</span></div>
+    <div class="check-row"><input type="checkbox" data-key="incl_periodiques"><span><strong>Périodiques</strong> : abonnements, bulletinage, états de collection</span></div>
+    <div class="check-row"><input type="checkbox" data-key="incl_fournisseurs"><span><strong>Fournisseurs</strong> : carnet d'adresses fournisseurs</span></div>
+    <div class="check-row"><input type="checkbox" data-key="incl_amendes"><span><strong>Amendes / dettes</strong> : soldes usagers en cours</span></div>
+
+    <h3>1.3 Données exclues</h3>
+    <textarea class="field-area" data-key="exclusions" placeholder="Ex : historique antérieur à 5 ans, usagers inactifs depuis 3 ans, notices sans exemplaire..."></textarea>
+  </div>
+
+  <!-- SECTION 2 : INVENTAIRE -->
+  <div class="section" id="s2">
+    <h2><span class="num">2.</span> Inventaire des données</h2>
+    <p>Volumétrie estimée par le client. Ces chiffres permettent de dimensionner la migration et d'anticiper les temps de traitement.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Donnée</th><th>Volume estimé</th><th>Remarques</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Notices bibliographiques</strong></td><td><input class="field field-sm" data-key="vol_notices" placeholder="ex: 45 000"></td><td><input class="field" style="width:200px;" data-key="rem_notices"></td></tr>
+          <tr><td><strong>Exemplaires</strong></td><td><input class="field field-sm" data-key="vol_exemplaires" placeholder="ex: 62 000"></td><td><input class="field" style="width:200px;" data-key="rem_exemplaires"></td></tr>
+          <tr><td><strong>Usagers actifs</strong></td><td><input class="field field-sm" data-key="vol_usagers_actifs" placeholder="ex: 8 500"></td><td><input class="field" style="width:200px;" data-key="rem_usagers_actifs"></td></tr>
+          <tr><td><strong>Usagers inactifs</strong></td><td><input class="field field-sm" data-key="vol_usagers_inactifs" placeholder="ex: 2 000"></td><td>
+            <select class="field" data-key="reprendre_inactifs">
+              <option value="">À reprendre ?</option>
+              <option value="Oui">Oui</option>
+              <option value="Non">Non</option>
+              <option value="Partiel">Partiel (selon critère)</option>
+            </select>
+          </td></tr>
+          <tr><td><strong>Prêts en cours</strong></td><td><input class="field field-sm" data-key="vol_prets" placeholder="ex: 3 200"></td><td><input class="field" style="width:200px;" data-key="rem_prets"></td></tr>
+          <tr><td><strong>Réservations</strong></td><td><input class="field field-sm" data-key="vol_resas" placeholder="ex: 150"></td><td><input class="field" style="width:200px;" data-key="rem_resas"></td></tr>
+          <tr><td><strong>Historique prêts</strong></td><td><input class="field field-sm" data-key="vol_histo" placeholder="ex: 200 000"></td><td><input class="field" style="width:200px;" data-key="rem_histo" placeholder="Depuis quelle date ?"></td></tr>
+          <tr><td><strong>Titres de périodiques</strong></td><td><input class="field field-sm" data-key="vol_perio_titres" placeholder="ex: 35"></td><td><input class="field" style="width:200px;" data-key="rem_perio_titres"></td></tr>
+          <tr><td><strong>Numéros bulletinés</strong></td><td><input class="field field-sm" data-key="vol_perio_nums" placeholder="ex: 4 500"></td><td><input class="field" style="width:200px;" data-key="rem_perio_nums"></td></tr>
+          <tr><td><strong>Fournisseurs</strong></td><td><input class="field field-sm" data-key="vol_fournisseurs" placeholder="ex: 12"></td><td><input class="field" style="width:200px;" data-key="rem_fournisseurs"></td></tr>
+          <tr><td><strong>Amendes en cours</strong></td><td><input class="field field-sm" data-key="vol_amendes" placeholder="ex: 80"></td><td><input class="field" style="width:200px;" data-key="rem_amendes"></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">Les volumes définitifs seront confirmés après le premier export d'essai.</div>
+  </div>
+
+  <!-- SECTION 3 : FORMAT D'EXPORT -->
+  <div class="section" id="s3">
+    <h2><span class="num">3.</span> Format d'export attendu</h2>
+    <p>Pour chaque type de donnée, préciser le format d'export que le client ou son prestataire peut fournir. Quadrifoglio convertit ensuite ces exports vers le format pivot QuadriSIGB.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Donnée</th><th>Format disponible</th><th>Accès / modalité</th><th>Remarques</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Notices</strong></td>
+            <td><select class="field" data-key="fmt_notices"><option value=""> : Format : </option><option>UNIMARC ISO2709</option><option>MarcXML</option><option>CSV</option><option>Dump SQL</option><option>Autre</option></select></td>
+            <td><select class="field" data-key="acc_notices"><option value=""> : Accès : </option><option>Export SIGB</option><option>Prestataire</option><option>Dump SQL</option><option>Autre</option></select></td>
+            <td><input class="field" style="width:140px;" data-key="rem_fmt_notices"></td>
+          </tr>
+          <tr>
+            <td><strong>Exemplaires</strong></td>
+            <td><select class="field" data-key="fmt_exemplaires"><option value=""> : Format : </option><option>CSV</option><option>Intégré aux notices</option><option>SQL</option><option>Autre</option></select></td>
+            <td><select class="field" data-key="acc_exemplaires"><option value=""> : Accès : </option><option>Export SIGB</option><option>Prestataire</option><option>Dump SQL</option><option>Autre</option></select></td>
+            <td><input class="field" style="width:140px;" data-key="rem_fmt_exemplaires"></td>
+          </tr>
+          <tr>
+            <td><strong>Usagers</strong></td>
+            <td><select class="field" data-key="fmt_usagers"><option value=""> : Format : </option><option>CSV</option><option>XML</option><option>SQL</option><option>Autre</option></select></td>
+            <td><select class="field" data-key="acc_usagers"><option value=""> : Accès : </option><option>Export SIGB</option><option>Prestataire</option><option>Dump SQL</option><option>Autre</option></select></td>
+            <td><input class="field" style="width:140px;" data-key="rem_fmt_usagers"></td>
+          </tr>
+          <tr>
+            <td><strong>Prêts en cours</strong></td>
+            <td><select class="field" data-key="fmt_prets"><option value=""> : Format : </option><option>CSV</option><option>SQL</option><option>Autre</option></select></td>
+            <td><select class="field" data-key="acc_prets"><option value=""> : Accès : </option><option>Export SIGB</option><option>Prestataire</option><option>Dump SQL</option><option>Autre</option></select></td>
+            <td><input class="field" style="width:140px;" data-key="rem_fmt_prets"></td>
+          </tr>
+          <tr>
+            <td><strong>Périodiques</strong></td>
+            <td><select class="field" data-key="fmt_perio"><option value=""> : Format : </option><option>CSV</option><option>Export natif</option><option>Texte brut</option><option>SQL</option><option>Autre</option></select></td>
+            <td><select class="field" data-key="acc_perio"><option value=""> : Accès : </option><option>Export SIGB</option><option>Prestataire</option><option>Dump SQL</option><option>Autre</option></select></td>
+            <td><input class="field" style="width:140px;" data-key="rem_fmt_perio" placeholder="États de collection ?"></td>
+          </tr>
+          <tr>
+            <td><strong>Autres</strong></td>
+            <td><input class="field" style="width:140px;" data-key="fmt_autres" placeholder="Réservations, amendes..."></td>
+            <td><select class="field" data-key="acc_autres"><option value=""> : Accès : </option><option>Export SIGB</option><option>Prestataire</option><option>Dump SQL</option><option>Autre</option></select></td>
+            <td><input class="field" style="width:140px;" data-key="rem_fmt_autres"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note-red"><strong>Important :</strong> Les exports doivent être fournis en encodage <strong>UTF-8</strong>. En cas de doute sur l'encodage, nous contacter avant l'export.</div>
+
+    <h3>3.1 Accès technique</h3>
+    <div class="table-wrap">
+      <table style="background:transparent;">
+        <tbody>
+          <tr><td style="width:220px;"><strong>Type de base de données</strong></td><td><select class="field field-md" data-key="db_type"><option value=""> : Choisir : </option><option>MySQL</option><option>PostgreSQL</option><option>SQL Server</option><option>Oracle</option><option>Firebird</option><option>SQLite</option><option>Autre</option><option>Ne sais pas</option></select></td></tr>
+          <tr><td><strong>Version</strong></td><td><input class="field field-md" data-key="db_version" placeholder="Version"></td></tr>
+          <tr><td><strong>Modalité de transfert</strong></td><td><select class="field field-md" data-key="db_transfert"><option value=""> : Choisir : </option><option>Dump SQL envoyé</option><option>Accès distant</option><option>Clé USB / disque</option><option>Transfert sécurisé (SFTP)</option><option>Autre</option></select></td></tr>
+          <tr><td><strong>Taille estimée</strong></td><td><input class="field field-sm" data-key="db_taille" placeholder="ex: 2 Go"></td></tr>
+          <tr><td><strong>Contact technique</strong></td><td><input class="field field-lg" data-key="db_contact" placeholder="Nom, email (DSI ou prestataire)"></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SECTION 4 : NETTOYAGE -->
+  <div class="section" id="s4">
+    <h2><span class="num">4.</span> Nettoyage et transformation</h2>
+    <p>Opérations de nettoyage à réaliser avant l'import définitif.</p>
+
+    <h3>4.1 Notices bibliographiques</h3>
+    <div class="check-row"><input type="checkbox" data-key="clean_dedup"><span>Dédoublonnage des notices (par ISBN / titre+auteur)</span></div>
+    <div class="check-row"><input type="checkbox" data-key="clean_orphelines"><span>Suppression des notices sans exemplaire</span></div>
+    <div class="check-row"><input type="checkbox" data-key="clean_sudoc"><span>Enrichissement via le Sudoc (autorités, indexation)</span></div>
+    <div class="check-row"><input type="checkbox" data-key="clean_9xx"><span>Nettoyage des zones locales (9XX)</span></div>
+    <textarea class="field-area" data-key="clean_notices_rem" placeholder="Remarques sur le nettoyage notices..."></textarea>
+
+    <h3>4.2 Exemplaires</h3>
+    <div class="check-row"><input type="checkbox" data-key="clean_pilonne"><span>Purge des exemplaires pilonnés / perdus depuis plus de <input class="field field-sm" data-key="clean_pilonne_n" placeholder="N" style="width:40px;"> ans</span></div>
+    <div class="check-row"><input type="checkbox" data-key="clean_sections"><span>Harmonisation des codes de section / localisation</span></div>
+    <div class="check-row"><input type="checkbox" data-key="clean_cb_uniq"><span>Vérification de l'unicité des codes-barres</span></div>
+
+    <h3>4.3 Table de correspondance : Sections et localisations</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Ancien code</th><th>Ancien libellé</th><th>Nouveau code</th><th>Nouveau libellé</th><th style="width:32px;"></th></tr></thead>
+        <tbody id="sections-body">
+          <tr>
+            <td><input class="field" style="width:80px;" placeholder="ADU"></td>
+            <td><input class="field" style="width:140px;" placeholder="Adultes"></td>
+            <td><input class="field" style="width:100px;" placeholder="ADULTE"></td>
+            <td><input class="field" style="width:140px;" placeholder="Espace adulte"></td>
+            <td><button class="del-row-btn" onclick="delRow(this)" title="Supprimer">&times;</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <button class="add-row-btn" onclick="addSectionRow()">+ Ajouter une correspondance</button>
+
+    <h3>4.4 Usagers</h3>
+    <div class="check-row"><input type="checkbox" data-key="clean_usagers_purge"><span>Purge des usagers expirés depuis plus de <input class="field field-sm" data-key="clean_usagers_n" placeholder="N" style="width:40px;"> ans</span></div>
+    <div class="check-row"><input type="checkbox" data-key="clean_usagers_dedup"><span>Fusion des doublons (même nom + même date de naissance)</span></div>
+    <div class="check-row"><input type="checkbox" data-key="clean_mdp_reset"><span>Réinitialisation des mots de passe (nouveau mot de passe par défaut)</span></div>
+    <div class="check-row"><input type="checkbox" data-key="clean_mdp_keep"><span>Conservation des mots de passe existants</span></div>
+
+    <h3>4.5 Table de correspondance : Types d'abonnement</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Ancien type</th><th>Nouveau type</th><th>Durée</th><th>Quota prêt</th><th>Tarif</th><th style="width:32px;"></th></tr></thead>
+        <tbody id="abos-body">
+          <tr>
+            <td><input class="field" style="width:130px;" placeholder="Adulte annuel"></td>
+            <td><input class="field" style="width:130px;" placeholder="Individuel 12 mois"></td>
+            <td><input class="field" style="width:70px;" placeholder="12 mois"></td>
+            <td><input class="field" style="width:50px;" placeholder="10"></td>
+            <td><input class="field" style="width:60px;" placeholder="15 €"></td>
+            <td><button class="del-row-btn" onclick="delRow(this)" title="Supprimer">&times;</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <button class="add-row-btn" onclick="addAboRow()">+ Ajouter un type</button>
+
+    <h3>4.6 Périodiques</h3>
+    <div class="check-row"><input type="checkbox" data-key="clean_perio_sudoc"><span>Enrichissement des abonnements via le Sudoc (ISSN)</span></div>
+    <div class="check-row"><input type="checkbox" data-key="clean_perio_parse"><span>Parsing automatique des états de collection textuels</span></div>
+    <div class="check-row"><input type="checkbox" data-key="clean_perio_purge"><span>Conservation des numéros bulletinés antérieurs à <input class="field field-sm" data-key="clean_perio_n" placeholder="N" style="width:40px;"> ans</span></div>
+    <textarea class="field-area" data-key="clean_perio_rem" placeholder="Remarques sur les périodiques..."></textarea>
+  </div>
+
+  <!-- SECTION 5 : PLANNING -->
+  <div class="section" id="s5">
+    <h2><span class="num">5.</span> Planning et jalons</h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:32px;">#</th><th>Jalon</th><th>Responsable</th><th>Date prévue</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><strong>Réunion de cadrage</strong> : validation du présent document</td><td>Client + Quadrifoglio</td><td><input class="field field-sm" data-key="j1_date" placeholder="jj/mm"></td></tr>
+          <tr><td>2</td><td><strong>Export d'essai n°1</strong> : premier jeu de données brut</td><td>Client / prestataire</td><td><input class="field field-sm" data-key="j2_date" placeholder="jj/mm"></td></tr>
+          <tr><td>3</td><td><strong>Analyse et rapport</strong> : comptages, anomalies, écarts</td><td>Quadrifoglio</td><td><input class="field field-sm" data-key="j3_date" placeholder="jj/mm"></td></tr>
+          <tr><td>4</td><td><strong>Import d'essai</strong> : chargement sur instance de recette</td><td>Quadrifoglio</td><td><input class="field field-sm" data-key="j4_date" placeholder="jj/mm"></td></tr>
+          <tr><td>5</td><td><strong>Recette client</strong> : vérification par le client (cf. §6)</td><td>Client</td><td><input class="field field-sm" data-key="j5_date" placeholder="jj/mm"></td></tr>
+          <tr><td>6</td><td><strong>Export définitif</strong> : export final, le plus proche de la bascule</td><td>Client / prestataire</td><td><input class="field field-sm" data-key="j6_date" placeholder="jj/mm"></td></tr>
+          <tr><td>7</td><td><strong>Import définitif</strong> : chargement en production</td><td>Quadrifoglio</td><td><input class="field field-sm" data-key="j7_date" placeholder="jj/mm"></td></tr>
+          <tr><td>8</td><td><strong>Validation finale</strong> : PV de recette signé</td><td>Client + Quadrifoglio</td><td><input class="field field-sm" data-key="j8_date" placeholder="jj/mm"></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">Entre les jalons 6 et 7, une <strong>période de gel</strong> est nécessaire : aucune transaction ne doit être effectuée dans l'ancien SIGB après l'export définitif. Durée typique : 1 à 3 jours ouvrés.</div>
+  </div>
+
+  <!-- SECTION 6 : VALIDATION -->
+  <div class="section" id="s6">
+    <h2><span class="num">6.</span> Validation et recette</h2>
+
+    <h3>6.1 Vérifications quantitatives</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Donnée</th><th>Attendu</th><th>Importé</th><th>Écart</th><th>OK ?</th></tr></thead>
+        <tbody>
+          <tr><td>Notices</td><td><input class="field" style="width:80px;" data-key="rec_notices_att"></td><td><input class="field" style="width:80px;" data-key="rec_notices_imp"></td><td><input class="field" style="width:80px;" data-key="rec_notices_eca"></td><td><select class="field" data-key="rec_notices_ok"><option value=""></option><option>OK</option><option>KO</option></select></td></tr>
+          <tr><td>Exemplaires</td><td><input class="field" style="width:80px;" data-key="rec_ex_att"></td><td><input class="field" style="width:80px;" data-key="rec_ex_imp"></td><td><input class="field" style="width:80px;" data-key="rec_ex_eca"></td><td><select class="field" data-key="rec_ex_ok"><option value=""></option><option>OK</option><option>KO</option></select></td></tr>
+          <tr><td>Usagers</td><td><input class="field" style="width:80px;" data-key="rec_us_att"></td><td><input class="field" style="width:80px;" data-key="rec_us_imp"></td><td><input class="field" style="width:80px;" data-key="rec_us_eca"></td><td><select class="field" data-key="rec_us_ok"><option value=""></option><option>OK</option><option>KO</option></select></td></tr>
+          <tr><td>Prêts en cours</td><td><input class="field" style="width:80px;" data-key="rec_pr_att"></td><td><input class="field" style="width:80px;" data-key="rec_pr_imp"></td><td><input class="field" style="width:80px;" data-key="rec_pr_eca"></td><td><select class="field" data-key="rec_pr_ok"><option value=""></option><option>OK</option><option>KO</option></select></td></tr>
+          <tr><td>Réservations</td><td><input class="field" style="width:80px;" data-key="rec_re_att"></td><td><input class="field" style="width:80px;" data-key="rec_re_imp"></td><td><input class="field" style="width:80px;" data-key="rec_re_eca"></td><td><select class="field" data-key="rec_re_ok"><option value=""></option><option>OK</option><option>KO</option></select></td></tr>
+          <tr><td>Périodiques</td><td><input class="field" style="width:80px;" data-key="rec_pe_att"></td><td><input class="field" style="width:80px;" data-key="rec_pe_imp"></td><td><input class="field" style="width:80px;" data-key="rec_pe_eca"></td><td><select class="field" data-key="rec_pe_ok"><option value=""></option><option>OK</option><option>KO</option></select></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>6.2 Vérifications qualitatives</h3>
+    <div class="check-row"><input type="checkbox" data-key="qc_notices"><span>Notices complètes (titre, auteur, éditeur, ISBN, indexation)</span></div>
+    <div class="check-row"><input type="checkbox" data-key="qc_rattach"><span>Exemplaires rattachés aux bonnes notices</span></div>
+    <div class="check-row"><input type="checkbox" data-key="qc_cb"><span>Codes-barres correspondant aux exemplaires physiques</span></div>
+    <div class="check-row"><input type="checkbox" data-key="qc_cotes"><span>Cotes et localisations correctes</span></div>
+    <div class="check-row"><input type="checkbox" data-key="qc_usagers"><span>Usagers retrouvent leur compte (numéro de carte, coordonnées)</span></div>
+    <div class="check-row"><input type="checkbox" data-key="qc_prets"><span>Prêts en cours sur les bons comptes usagers</span></div>
+    <div class="check-row"><input type="checkbox" data-key="qc_charset"><span>Caractères spéciaux affichés correctement (accents, diacritiques)</span></div>
+    <div class="check-row"><input type="checkbox" data-key="qc_catalogue"><span>Catalogue public : résultats de recherche corrects</span></div>
+
+    <h3>6.3 Remarques de recette</h3>
+    <textarea class="field-area" data-key="recette_remarques" placeholder="Écarts constatés, réserves éventuelles..."></textarea>
+  </div>
+
+  <!-- SECTION 7 : RESPONSABILITÉS -->
+  <div class="section" id="s7">
+    <h2><span class="num">7.</span> Responsabilités</h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Action</th><th>Client</th><th>Prestataire SIGB</th><th>Quadrifoglio</th></tr></thead>
+        <tbody>
+          <tr><td>Compléter le présent document</td><td style="text-align:center;"><strong>R</strong></td><td></td><td style="text-align:center;">A</td></tr>
+          <tr><td>Réaliser les exports depuis l'ancien SIGB</td><td style="text-align:center;">A</td><td style="text-align:center;"><strong>R</strong></td><td style="text-align:center;">C</td></tr>
+          <tr><td>Fournir les tables de correspondance</td><td style="text-align:center;"><strong>R</strong></td><td></td><td style="text-align:center;">C</td></tr>
+          <tr><td>Convertir vers le format pivot</td><td></td><td></td><td style="text-align:center;"><strong>R</strong></td></tr>
+          <tr><td>Nettoyer et transformer les données</td><td style="text-align:center;">C</td><td></td><td style="text-align:center;"><strong>R</strong></td></tr>
+          <tr><td>Charger dans QuadriSIGB</td><td></td><td></td><td style="text-align:center;"><strong>R</strong></td></tr>
+          <tr><td>Valider la recette</td><td style="text-align:center;"><strong>R</strong></td><td></td><td style="text-align:center;">A</td></tr>
+          <tr><td>Gérer la période de gel</td><td style="text-align:center;"><strong>R</strong></td><td style="text-align:center;">A</td><td style="text-align:center;">C</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note-neutral"><strong>R</strong> = Responsable &nbsp;|&nbsp; <strong>A</strong> = Appui &nbsp;|&nbsp; <strong>C</strong> = Consulté</div>
+  </div>
+
+  <!-- SECTION 8 : ANNEXE -->
+  <div class="section" id="s8">
+    <h2><span class="num">8.</span> Annexe : Format pivot QuadriSIGB</h2>
+    <p>Quadrifoglio utilise un format pivot standardisé pour l'import. Le client n'a <strong>pas besoin</strong> de produire ces fichiers : la conversion est assurée par Quadrifoglio à partir des exports bruts.</p>
+
+    <h3>8.1 Principe</h3>
+    <p>Chaque entité est un fichier CSV (UTF-8, séparateur <code>;</code>, guillemets <code>"</code>). Les notices bibliographiques sont en ISO2709 UNIMARC (fichier <code>.mrc</code>).</p>
+
+    <h3>8.2 Fichiers du format pivot</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Fichier</th><th>Obligatoire</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>notices.mrc</code></td><td>Oui</td><td>Notices UNIMARC ISO2709</td></tr>
+          <tr><td><code>exemplaires.csv</code></td><td>Oui</td><td>Exemplaires rattachés aux notices</td></tr>
+          <tr><td><code>usagers.csv</code></td><td>Oui</td><td>Usagers (lecteurs inscrits)</td></tr>
+          <tr><td><code>prets_en_cours.csv</code></td><td>Oui</td><td>Prêts en cours au jour de la bascule</td></tr>
+          <tr><td><code>reservations.csv</code></td><td>Non</td><td>Réservations en attente</td></tr>
+          <tr><td><code>sites.csv</code></td><td>Non</td><td>Sites / annexes</td></tr>
+          <tr><td><code>types_abonnement.csv</code></td><td>Non</td><td>Types d'abonnement usagers</td></tr>
+          <tr><td><code>fournisseurs.csv</code></td><td>Non</td><td>Fournisseurs acquisitions</td></tr>
+          <tr><td><code>periodiques_abonnements.csv</code></td><td>Non</td><td>Abonnements périodiques</td></tr>
+          <tr><td><code>periodiques_etats.csv</code></td><td>Non</td><td>États de collection (cardex)</td></tr>
+          <tr><td><code>historique_prets.csv</code></td><td>Non</td><td>Historique des prêts rendus</td></tr>
+          <tr><td><code>amendes.csv</code></td><td>Non</td><td>Amendes / dettes en cours</td></tr>
+          <tr><td><code>manifest.json</code></td><td>Oui</td><td>Métadonnées de la migration</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>La spécification complète des colonnes est disponible dans la documentation technique (format pivot v1.0).</p>
+  </div>
+
+  <!-- SIGNATURES -->
+  <div class="section" style="margin-top: 60px;">
+    <hr class="gold">
+    <div class="sig-grid">
+      <div class="sig-block">
+        <p><strong>Pour le client</strong></p>
+        <p style="margin-top:8px;">Nom : <input class="field field-md" data-key="sig_client_nom"></p>
+        <p>Fonction : <input class="field field-md" data-key="sig_client_fn"></p>
+        <p>Date : <input class="field field-sm" data-key="sig_client_date" placeholder="jj/mm/aaaa"></p>
+        <p style="margin-top:30px;">Signature :</p>
+        <div class="sig-line"></div>
+      </div>
+      <div class="sig-block">
+        <p><strong>Pour Quadrifoglio</strong></p>
+        <p style="margin-top:8px;">Nom : <input class="field field-md" data-key="sig_qf_nom"></p>
+        <p>Fonction : <input class="field field-md" data-key="sig_qf_fn"></p>
+        <p>Date : <input class="field field-sm" data-key="sig_qf_date" placeholder="jj/mm/aaaa"></p>
+        <p style="margin-top:30px;">Signature :</p>
+        <div class="sig-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="doc-footer">
+    Quadrifoglio, Solutions d'optimisation pour bibliothèques, quadrifoglio.ai
+  </div>
+
+</div>
+
+<script>
+// ── AJOUT DE LIGNES DYNAMIQUES ──
+
+function addSiteRow() {
+  const tbody = document.getElementById('sites-body');
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td><input class="field" style="width:80px;" placeholder="Code"></td>
+    <td><input class="field field-md" placeholder="Nom du site"></td>
+    <td><input class="field field-md" placeholder="Adresse"></td>
+    <td><input class="field" style="width:120px;"></td>
+    <td><button class="del-row-btn" onclick="delRow(this)" title="Supprimer">&times;</button></td>`;
+  tbody.appendChild(tr);
+}
+
+function addSectionRow() {
+  const tbody = document.getElementById('sections-body');
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td><input class="field" style="width:80px;" placeholder="Code"></td>
+    <td><input class="field" style="width:140px;" placeholder="Libellé"></td>
+    <td><input class="field" style="width:100px;" placeholder="Nouveau code"></td>
+    <td><input class="field" style="width:140px;" placeholder="Nouveau libellé"></td>
+    <td><button class="del-row-btn" onclick="delRow(this)" title="Supprimer">&times;</button></td>`;
+  tbody.appendChild(tr);
+}
+
+function addAboRow() {
+  const tbody = document.getElementById('abos-body');
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td><input class="field" style="width:130px;" placeholder="Ancien type"></td>
+    <td><input class="field" style="width:130px;" placeholder="Nouveau type"></td>
+    <td><input class="field" style="width:70px;" placeholder="Durée"></td>
+    <td><input class="field" style="width:50px;" placeholder="Quota"></td>
+    <td><input class="field" style="width:60px;" placeholder="Tarif"></td>
+    <td><button class="del-row-btn" onclick="delRow(this)" title="Supprimer">&times;</button></td>`;
+  tbody.appendChild(tr);
+}
+
+function delRow(btn) {
+  const tr = btn.closest('tr');
+  const tbody = tr.parentNode;
+  if (tbody.children.length > 1) {
+    tr.remove();
+  }
+}
+
+// ── SAUVEGARDE / RESTAURATION LOCALE ──
+
+function collectData() {
+  const data = {};
+  // Champs simples
+  document.querySelectorAll('[data-key]').forEach(el => {
+    const key = el.dataset.key;
+    if (el.type === 'checkbox') data[key] = el.checked;
+    else data[key] = el.value;
+  });
+  // Tableaux dynamiques
+  ['sites-body', 'sections-body', 'abos-body'].forEach(id => {
+    const rows = [];
+    document.getElementById(id).querySelectorAll('tr').forEach(tr => {
+      const vals = [];
+      tr.querySelectorAll('input.field').forEach(inp => vals.push(inp.value));
+      rows.push(vals);
+    });
+    data['_table_' + id] = rows;
+  });
+  return data;
+}
+
+function restoreData(data) {
+  if (!data) return;
+  // Champs simples
+  document.querySelectorAll('[data-key]').forEach(el => {
+    const key = el.dataset.key;
+    if (key in data) {
+      if (el.type === 'checkbox') el.checked = data[key];
+      else el.value = data[key];
+    }
+  });
+  // Tableaux dynamiques
+  ['sites-body', 'sections-body', 'abos-body'].forEach(id => {
+    const tableData = data['_table_' + id];
+    if (!tableData || tableData.length === 0) return;
+    const tbody = document.getElementById(id);
+    // Remplir la première ligne existante
+    const firstRow = tbody.querySelector('tr');
+    if (firstRow && tableData[0]) {
+      const inputs = firstRow.querySelectorAll('input.field');
+      tableData[0].forEach((v, i) => { if (inputs[i]) inputs[i].value = v; });
+    }
+    // Ajouter les lignes supplémentaires
+    for (let r = 1; r < tableData.length; r++) {
+      if (id === 'sites-body') addSiteRow();
+      else if (id === 'sections-body') addSectionRow();
+      else addAboRow();
+      const newRow = tbody.lastElementChild;
+      const inputs = newRow.querySelectorAll('input.field');
+      tableData[r].forEach((v, i) => { if (inputs[i]) inputs[i].value = v; });
+    }
+  });
+}
+
+function saveLocal() {
+  const data = collectData();
+  localStorage.setItem('migration_spec_draft', JSON.stringify(data));
+  const btn = event.target;
+  const orig = btn.textContent;
+  btn.textContent = 'Sauvegardé !';
+  btn.style.borderColor = '#4ade80';
+  btn.style.color = '#4ade80';
+  setTimeout(() => { btn.textContent = orig; btn.style.borderColor = ''; btn.style.color = ''; }, 1500);
+}
+
+function resetForm() {
+  if (!confirm('Réinitialiser tous les champs ? Le brouillon sauvegardé sera supprimé.')) return;
+  localStorage.removeItem('migration_spec_draft');
+  document.querySelectorAll('[data-key]').forEach(el => {
+    if (el.type === 'checkbox') el.checked = el.hasAttribute('checked');
+    else el.value = '';
+  });
+  ['sites-body', 'sections-body', 'abos-body'].forEach(id => {
+    const tbody = document.getElementById(id);
+    while (tbody.children.length > 1) tbody.lastChild.remove();
+    tbody.querySelector('tr').querySelectorAll('input.field').forEach(inp => inp.value = '');
+  });
+}
+
+// ── GÉNÉRATION PDF ──
+
+function generatePDF() {
+  const clientName = document.querySelector('[data-key="client_nom"]').value || 'client';
+  const date = document.querySelector('[data-key="meta_date"]').value || new Date().toISOString().slice(0,10);
+  const filename = `spec_reprise_${clientName.replace(/\s+/g, '_').toLowerCase()}_${date.replace(/\//g, '')}.pdf`;
+
+  document.body.classList.add('pdf-mode');
+
+  // Remplacer les inputs vides par des tirets pour le PDF
+  document.querySelectorAll('.field, .field-area').forEach(el => {
+    if (!el.value && !el.textContent) {
+      el.dataset.wasEmpty = '1';
+      if (el.tagName === 'SELECT') {
+        el.style.color = '#ccc';
+      }
+    }
+  });
+
+  const element = document.getElementById('document');
+  const opt = {
+    margin: [10, 12, 15, 12],
+    filename: filename,
+    image: { type: 'jpeg', quality: 0.95 },
+    html2canvas: { scale: 2, useCORS: true, letterRendering: true },
+    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+    pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+  };
+
+  window.print().set(opt).from(element).save().then(() => {
+    document.body.classList.remove('pdf-mode');
+    document.querySelectorAll('[data-was-empty]').forEach(el => {
+      delete el.dataset.wasEmpty;
+      el.style.color = '';
+    });
+  });
+}
+
+// ── INIT ──
+
+document.addEventListener('DOMContentLoaded', () => {
+  // Restaurer le brouillon si présent
+  const saved = localStorage.getItem('migration_spec_draft');
+  if (saved) {
+    try {
+      restoreData(JSON.parse(saved));
+    } catch(e) {}
+  }
+  // Auto-save toutes les 30s
+  setInterval(() => {
+    const data = collectData();
+    localStorage.setItem('migration_spec_draft', JSON.stringify(data));
+  }, 30000);
+});
+</script>
+
+</body>
+</html>

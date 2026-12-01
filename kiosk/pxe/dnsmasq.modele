@@ -1,0 +1,13 @@
+# Écrit par installer-serveur-pxe.sh. Adresses fixes des postes : quadrikiosk-postes.conf.
+interface=@INTERFACE@
+bind-interfaces
+dhcp-range=@PLAGE@,12h
+dhcp-option=option:router,@IP@
+dhcp-option=option:dns-server,@DNS@
+enable-tftp
+tftp-root=@DOSSIER@/tftpboot
+# Machine à BIOS, puis machine UEFI 64 bits.
+dhcp-match=set:efi64,option:client-arch,7
+dhcp-match=set:efi64,option:client-arch,9
+dhcp-boot=tag:!efi64,pxelinux.0
+dhcp-boot=tag:efi64,efi64/syslinux.efi

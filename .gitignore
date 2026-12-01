@@ -1,0 +1,24 @@
+.env
+.env.clone
+mysql_data/
+node_modules/
+__pycache__/
+*.pyc
+dist/
+.DS_Store
+meili_data/
+sip2/certs/
+uploads/
+semantic_data/
+preprod_state/
+reprise_paquets/
+reversibilite/
+exploitation/exploitation.env
+exploitation/*.env
+metabase_data/
+*.tsbuildinfo
+
+# Index sémantique et visuel : reconstruits depuis la base à chaque réindexation.
+# Les suivre ferait bouger deux binaires à chaque exécution, sans qu'ils apportent rien.
+api/data/semantic/
+api/data/clip/

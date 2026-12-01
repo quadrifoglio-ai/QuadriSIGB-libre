@@ -1,0 +1,199 @@
+#!/usr/bin/env python3
+"""Service local du poste : garde le secret du poste pour l'écran de session, lance les applications.
+
+Il n'écoute que sur 127.0.0.1 et ne répond qu'à l'origine du serveur du SIGB : une
+page visitée par le lecteur ne peut ni lire le secret ni lancer quoi que ce soit.
+Le secret, reçu à l'enrôlement, reste sur la partition QKPOSTE du poste quand elle existe.
+"""
+import glob
+import json
+import os
+import shutil
+import signal
+import subprocess
+import sys
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import urlsplit
+
+PORT = 9876
+CONF = os.environ.get("KIOSK_CONF", "/etc/quadrikiosk/kiosk.conf")
+SECRET = os.environ.get("KIOSK_SECRET", "/var/lib/quadrikiosk/poste.secret")
+TAILLE_MAX_SECRET = 512
+PROFIL_LO = "/run/user/1000/libreoffice"
+APPLICATIONS = {"writer": "--writer", "calc": "--calc", "impress": "--impress"}
+
+
+def lire_conf(chemin=CONF) -> dict:
+    valeurs = {}
+    with open(chemin, encoding="utf-8") as fichier:
+        for ligne in fichier:
+            if "=" in ligne and not ligne.startswith("#"):
+                cle, valeur = ligne.rstrip("\n").split("=", 1)
+                valeurs[cle] = valeur
+    return valeurs
+
+
+def origine_de(adresse: str) -> str:
+    morceaux = urlsplit(adresse)
+    return f"{morceaux.scheme}://{morceaux.netloc}"
+
+
+def lire_secret(chemin=None) -> str:
+    try:
+        with open(chemin or SECRET, encoding="ascii") as fichier:
+            return fichier.read().strip()
+    except (OSError, UnicodeDecodeError):
+        return ""
+
+
+def ecrire_secret(valeur: str, chemin=None) -> None:
+    """Écriture atomique, lisible du seul utilisateur du poste."""
+    cible = chemin or SECRET
+    provisoire = f"{cible}.neuf"
+    descripteur = os.open(provisoire, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(descripteur, "w", encoding="ascii") as fichier:
+        fichier.write(valeur)
+    os.replace(provisoire, cible)
+
+
+def lancer(arguments: list) -> None:
+    subprocess.Popen(arguments, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                     stderr=subprocess.DEVNULL, start_new_session=True)
+
+
+def lancer_bureautique(application: str) -> None:
+    lancer(["soffice", APPLICATIONS[application], "--nologo", "--norestore", "--nolockcheck",
+            f"-env:UserInstallation=file://{PROFIL_LO}"])
+
+
+def lancer_internet(accueil: str) -> None:
+    # Même profil que l'écran de session : le portail y retrouve le lecteur connecté.
+    lancer(["chromium", "--user-data-dir=/run/user/1000/chromium", "--new-window", "--no-first-run",
+            "--disable-translate", "--password-store=basic", accueil])
+
+
+def fin_de_session() -> None:
+    """Efface la trace du lecteur. kiosk-session relance ensuite l'écran avec un profil neuf."""
+    subprocess.run(["pkill", "-TERM", "-f", "soffice"], check=False)
+    for point in glob.glob("/media/kiosk/*") + glob.glob("/run/media/kiosk/*"):
+        subprocess.run(["udisksctl", "unmount", "--no-user-interaction", "-b",
+                        _peripherique_de(point)], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    shutil.rmtree(PROFIL_LO, ignore_errors=True)
+    for dossier in ("/tmp", os.path.expanduser("~/Documents"), os.path.expanduser("~/Téléchargements")):
+        for element in glob.glob(f"{dossier}/*"):
+            if not element.startswith("/tmp/.X"):
+                shutil.rmtree(element, ignore_errors=True) if os.path.isdir(element) else _retirer(element)
+    subprocess.run(["pkill", "-TERM", "-x", "chromium"], check=False)
+
+
+def _retirer(chemin: str) -> None:
+    try:
+        os.remove(chemin)
+    except OSError:
+        pass
+
+
+def _peripherique_de(point: str) -> str:
+    with open("/proc/mounts", encoding="utf-8") as fichier:
+        for ligne in fichier:
+            morceaux = ligne.split()
+            if morceaux[1] == point:
+                return morceaux[0]
+    return ""
+
+
+class Service(BaseHTTPRequestHandler):
+    conf: dict = {}
+    origine = ""
+    chemin_secret = None
+    actions = {"lancer_bureautique": lancer_bureautique, "lancer_internet": lancer_internet,
+               "fin_de_session": fin_de_session}
+
+    def log_message(self, *args):
+        pass
+
+    def _repondre(self, code: int, corps=None):
+        contenu = json.dumps(corps if corps is not None else {}).encode()
+        self.send_response(code)
+        if self.headers.get("Origin") == self.origine:
+            self.send_header("Access-Control-Allow-Origin", self.origine)
+            self.send_header("Access-Control-Allow-Headers", "Content-Type")
+            self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+            self.send_header("Access-Control-Allow-Private-Network", "true")
+            self.send_header("Vary", "Origin")
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(contenu)))
+        self.end_headers()
+        self.wfile.write(contenu)
+
+    def _origine_admise(self) -> bool:
+        if self.headers.get("Origin") == self.origine:
+            return True
+        self._repondre(403, {"detail": "Origine refusée"})
+        return False
+
+    def do_OPTIONS(self):
+        if self._origine_admise():
+            self._repondre(204)
+
+    def do_GET(self):
+        if not self._origine_admise():
+            return
+        if self.path == "/config":
+            self._repondre(200, {"cle": lire_secret(self.chemin_secret)})
+        else:
+            self._repondre(404)
+
+    def _recevoir_secret(self):
+        try:
+            taille = int(self.headers.get("Content-Length") or 0)
+            if not 0 < taille <= TAILLE_MAX_SECRET:
+                raise ValueError
+            valeur = json.loads(self.rfile.read(taille))["cle"]
+            if not isinstance(valeur, str) or not valeur.isascii() or not valeur.strip():
+                raise ValueError
+        except (ValueError, KeyError, TypeError):
+            self._repondre(400, {"detail": "Secret illisible"})
+            return
+        try:
+            ecrire_secret(valeur.strip(), self.chemin_secret)
+        except OSError:
+            self._repondre(500, {"detail": "Écriture du secret impossible"})
+            return
+        self._repondre(200, {"conserve": os.path.ismount(os.path.dirname(self.chemin_secret or SECRET))})
+
+    def do_POST(self):
+        if not self._origine_admise():
+            return
+        cible = self.path.rstrip("/").split("/")[-1]
+        if self.path == "/secret":
+            self._recevoir_secret()
+            return
+        if self.path.startswith("/lancer/") and cible in APPLICATIONS:
+            self.actions["lancer_bureautique"](cible)
+        elif self.path == "/lancer/internet":
+            self.actions["lancer_internet"](self.conf["KIOSK_SERVER"] + "/")
+        elif self.path == "/fin-session":
+            self._repondre(200, {})
+            self.actions["fin_de_session"]()
+            return
+        else:
+            self._repondre(404)
+            return
+        self._repondre(200, {})
+
+
+def fabriquer_serveur(conf: dict, port: int = PORT) -> ThreadingHTTPServer:
+    Service.conf = conf
+    Service.origine = origine_de(conf["KIOSK_SERVER"])
+    return ThreadingHTTPServer(("127.0.0.1", port), Service)
+
+
+def principal() -> int:
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
+    fabriquer_serveur(lire_conf()).serve_forever()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(principal())

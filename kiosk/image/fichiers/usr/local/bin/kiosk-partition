@@ -1,0 +1,11 @@
+#!/bin/bash
+# Monte la partition QKPOSTE du poste : elle garde son secret d'un démarrage à l'autre.
+# Sans cette partition, le secret vit en mémoire et le poste s'enrôle à chaque démarrage.
+set -u
+
+DOSSIER=/var/lib/quadrikiosk
+udevadm settle --timeout=10 || true
+PERIPHERIQUE="$(blkid -L QKPOSTE)" || exit 0
+mount -o noatime,nosuid,nodev,noexec "$PERIPHERIQUE" "$DOSSIER" || exit 0
+chown kiosk:kiosk "$DOSSIER"
+chmod 0700 "$DOSSIER"

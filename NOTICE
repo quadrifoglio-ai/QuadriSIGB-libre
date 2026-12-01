@@ -1,0 +1,34 @@
+QuadriSIGB — système intégré de gestion de bibliothèque
+Copyright (C) 2026 Quadrifoglio.ai
+
+Ce programme est un logiciel libre : vous pouvez le redistribuer et le modifier
+selon les termes de la licence publique générale GNU Affero, version 3, telle
+que la Free Software Foundation l'a publiée. Le fichier LICENSE en donne le
+texte intégral.
+
+Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS AUCUNE
+GARANTIE, sans même la garantie implicite de qualité marchande ou d'adéquation
+à un usage particulier. Reportez-vous à la licence pour le détail.
+
+
+CONDITION D'ATTRIBUTION
+
+Au titre de la section 7, alinéa b, de la licence, quiconque redistribue ce
+programme, avec ou sans modification, ou le met à disposition d'utilisateurs
+par un réseau, conserve les mentions suivantes :
+
+  · le nom « QuadriSIGB » et la mention « © 2026 Quadrifoglio.ai » dans le pied
+    de page de chaque interface ainsi que dans la page « à propos » ;
+  · le présent fichier NOTICE, sans retrait ni altération ;
+  · l'adresse du dépôt d'origine, https://github.com/quadrifoglio-ai/QuadriSIGB-libre.
+
+Une version modifiée signale clairement qu'elle diffère de l'original, et son
+auteur ne présente pas Quadrifoglio.ai comme l'auteur de ses modifications.
+
+
+COMPOSANTS TIERS
+
+QuadriSIGB s'appuie sur des composants libres que leurs auteurs distribuent
+sous leurs propres licences, notamment Python, FastAPI, MariaDB, Meilisearch,
+React, nginx, Tesseract puis les modèles CLIP employés par la recherche par le
+sens. Chacun conserve sa licence, que le fichier de dépendances désigne.

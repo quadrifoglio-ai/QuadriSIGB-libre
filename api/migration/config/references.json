@@ -1,0 +1,2201 @@
+{
+ "localisations": [
+  {
+   "code": "c",
+   "libelle": "Centre Jean Vaudrin",
+   "parent": ""
+  },
+  {
+   "code": "cba",
+   "libelle": "Centre J. Vaudrin Biographies",
+   "parent": "c"
+  },
+  {
+   "code": "cbb",
+   "libelle": "Centre J. Vaudrin Bibliographies",
+   "parent": "c"
+  },
+  {
+   "code": "cbc",
+   "libelle": "Centre J. Vaudrin Biographies sur Vaudrin",
+   "parent": "c"
+  },
+  {
+   "code": "cc",
+   "libelle": "Centre J. Vaudrin Critiques",
+   "parent": "c"
+  },
+  {
+   "code": "cca",
+   "libelle": "Centre J. Vaudrin Critiques adaptations",
+   "parent": "cc"
+  },
+  {
+   "code": "cce",
+   "libelle": "Centre J. Vaudrin Critiques Vaudrin et autres",
+   "parent": "cc"
+  },
+  {
+   "code": "ccj",
+   "libelle": "Centre J. Vaudrin Critiques oeuvre journalistique",
+   "parent": "cc"
+  },
+  {
+   "code": "ccl",
+   "libelle": "Centre J. Vaudrin Critiques oeuvre littéraire",
+   "parent": "cc"
+  },
+  {
+   "code": "ccp",
+   "libelle": "Centre J. Vaudrin Critiques oeuvre philosophique",
+   "parent": "cc"
+  },
+  {
+   "code": "ccr",
+   "libelle": "Centre J. Vaudrin Critiques en langue étrangère",
+   "parent": "cc"
+  },
+  {
+   "code": "cct",
+   "libelle": "Centre J. Vaudrin Critiques oeuvre théâtrale",
+   "parent": "cc"
+  },
+  {
+   "code": "ccx",
+   "libelle": "Centre J. Vaudrin Catalogues d'expositions",
+   "parent": "cc"
+  },
+  {
+   "code": "cd",
+   "libelle": "Centre J. Vaudrin Correspondance",
+   "parent": "c"
+  },
+  {
+   "code": "cda",
+   "libelle": "Centre J. Vaudrin Correspondance",
+   "parent": "cd"
+  },
+  {
+   "code": "ce",
+   "libelle": "Centre J. Vaudrin Catalogues d'expositions",
+   "parent": "c"
+  },
+  {
+   "code": "cea",
+   "libelle": "Centre J. Vaudrin Catalogues d'expositions",
+   "parent": "ce"
+  },
+  {
+   "code": "cg",
+   "libelle": "Centre J. Vaudrin Congrès",
+   "parent": "c"
+  },
+  {
+   "code": "ch",
+   "libelle": "Centre J. Vaudrin Éditions du Levant",
+   "parent": "c"
+  },
+  {
+   "code": "ci",
+   "libelle": "Centre J. Vaudrin Bibliothèque de Vaudrin",
+   "parent": "c"
+  },
+  {
+   "code": "cls",
+   "libelle": "Centre J. Vaudrin Oeuvres destinées aux scolaires",
+   "parent": "c"
+  },
+  {
+   "code": "cm",
+   "libelle": "Centre J. Vaudrin Thèses",
+   "parent": "c"
+  },
+  {
+   "code": "co",
+   "libelle": "Centre J. Vaudrin Oeuvres",
+   "parent": "c"
+  },
+  {
+   "code": "coa",
+   "libelle": "Centre J. Vaudrin Oeuvres Adaptations",
+   "parent": "co"
+  },
+  {
+   "code": "coc",
+   "libelle": "Centre J. Vaudrin Oeuvres Vaudrin et autres",
+   "parent": "co"
+  },
+  {
+   "code": "coe",
+   "libelle": "Centre J. Vaudrin Oeuvres Editeur",
+   "parent": "co"
+  },
+  {
+   "code": "coj",
+   "libelle": "Centre J. Vaudrin Oeuvres Journalisme",
+   "parent": "co"
+  },
+  {
+   "code": "col",
+   "libelle": "Centre J. Vaudrin Oeuvres littéraires",
+   "parent": "co"
+  },
+  {
+   "code": "cop",
+   "libelle": "Centre J. Vaudrin Oeuvres Philosophie",
+   "parent": "co"
+  },
+  {
+   "code": "copr",
+   "libelle": "Centre J. Vaudrin Oeuvres Préfacier",
+   "parent": "cop"
+  },
+  {
+   "code": "cot",
+   "libelle": "Centre J. Vaudrin Oeuvres Théâtre",
+   "parent": "co"
+  },
+  {
+   "code": "cotr",
+   "libelle": "Centre J. Vaudrin Oeuvres Traductions",
+   "parent": "cot"
+  },
+  {
+   "code": "cp",
+   "libelle": "Centre J. Vaudrin Programmes culturels",
+   "parent": "c"
+  },
+  {
+   "code": "cr",
+   "libelle": "Centre J. Vaudrin Réserve",
+   "parent": "c"
+  },
+  {
+   "code": "cs",
+   "libelle": "Centre J. Vaudrin Récits personnels",
+   "parent": "c"
+  },
+  {
+   "code": "csa",
+   "libelle": "Centre J. Vaudrin Récits personnels",
+   "parent": "cs"
+  },
+  {
+   "code": "ct",
+   "libelle": "Centre J. Vaudrin Traductions des critiques",
+   "parent": "c"
+  },
+  {
+   "code": "cta",
+   "libelle": "Centre J. Vaudrin Traductions adaptations",
+   "parent": "ct"
+  },
+  {
+   "code": "ctj",
+   "libelle": "Centre J. Vaudrin Traductions journalisme",
+   "parent": "ct"
+  },
+  {
+   "code": "ctl",
+   "libelle": "Centre J. Vaudrin Traductions littérature",
+   "parent": "ct"
+  },
+  {
+   "code": "cto",
+   "libelle": "Centre J. Vaudrin Traductions oeuvres",
+   "parent": "ct"
+  },
+  {
+   "code": "ctoa",
+   "libelle": "Centre J. Vaudrin Traductions Vaudrin et autres",
+   "parent": "cto"
+  },
+  {
+   "code": "ctp",
+   "libelle": "Centre J. Vaudrin Traductions philosophie",
+   "parent": "ct"
+  },
+  {
+   "code": "ctpr",
+   "libelle": "Centre J. Vaudrin Traductions préfaces",
+   "parent": "ctp"
+  },
+  {
+   "code": "ctr",
+   "libelle": "Centre J. Vaudrin Traductions correspondance",
+   "parent": "ct"
+  },
+  {
+   "code": "ctt",
+   "libelle": "Centre J. Vaudrin Traductions théâtre",
+   "parent": "ct"
+  },
+  {
+   "code": "cu",
+   "libelle": "Centre J. Vaudrin Usuels",
+   "parent": "c"
+  },
+  {
+   "code": "f",
+   "libelle": "Fondation Hélène Roussel",
+   "parent": ""
+  },
+  {
+   "code": "fba",
+   "libelle": "Fondation Hélène Roussel-Bib annexe",
+   "parent": "f"
+  },
+  {
+   "code": "fbc",
+   "libelle": "Fondation Hélène Roussel Bibliothèque  critique",
+   "parent": "f"
+  },
+  {
+   "code": "fbo",
+   "libelle": "Fondation Hélène Roussel-Bib oeuvres",
+   "parent": "f"
+  },
+  {
+   "code": "fbp",
+   "libelle": "Fondation Hélène Roussel-Bibliothèque personnelle",
+   "parent": "f"
+  },
+  {
+   "code": "fbppe",
+   "libelle": "Fondation Hélène Roussel Photographies Enfance",
+   "parent": "fbp"
+  },
+  {
+   "code": "h",
+   "libelle": "Grande Halle",
+   "parent": ""
+  },
+  {
+   "code": "habd",
+   "libelle": "Grande halle Adultes Bandes dessinées",
+   "parent": "h"
+  },
+  {
+   "code": "had0",
+   "libelle": "Grande halle Documentaires",
+   "parent": "h"
+  },
+  {
+   "code": "had1",
+   "libelle": "Grande halle Adultes Philosophie",
+   "parent": "h"
+  },
+  {
+   "code": "had2",
+   "libelle": "Grande halle Adultes Religion",
+   "parent": "h"
+  },
+  {
+   "code": "had3",
+   "libelle": "Grande halle Adultes Sciences sociales",
+   "parent": "h"
+  },
+  {
+   "code": "had4",
+   "libelle": "Grande halle Adultes Langues",
+   "parent": "h"
+  },
+  {
+   "code": "had5",
+   "libelle": "Grande halle Adultes Sciences",
+   "parent": "h"
+  },
+  {
+   "code": "had6",
+   "libelle": "Grande halle Adultes Techniques",
+   "parent": "h"
+  },
+  {
+   "code": "had7",
+   "libelle": "Grande halle Adultes Art",
+   "parent": "h"
+  },
+  {
+   "code": "had79",
+   "libelle": "Grande halle Adultes Sports & jeux",
+   "parent": "had7"
+  },
+  {
+   "code": "had8",
+   "libelle": "Grande halle Adultes Littérature",
+   "parent": "h"
+  },
+  {
+   "code": "hadg",
+   "libelle": "Grande halle Adultes Géographie",
+   "parent": "h"
+  },
+  {
+   "code": "hadh",
+   "libelle": "Grande halle Adultes Histoire",
+   "parent": "h"
+  },
+  {
+   "code": "hadu",
+   "libelle": "Grande Halle Usuels",
+   "parent": "h"
+  },
+  {
+   "code": "hafb",
+   "libelle": "Grande halle Adultes Biographies",
+   "parent": "h"
+  },
+  {
+   "code": "hafle",
+   "libelle": "Grande halle Langues étrangères",
+   "parent": "h"
+  },
+  {
+   "code": "hafr",
+   "libelle": "Grande halle Adultes Romans",
+   "parent": "h"
+  },
+  {
+   "code": "hafrp",
+   "libelle": "Grande halle Adultes Romans policiers",
+   "parent": "hafr"
+  },
+  {
+   "code": "hafsf",
+   "libelle": "Grande halle Adultes Science-fiction",
+   "parent": "h"
+  },
+  {
+   "code": "hafv",
+   "libelle": "Grande halle Romans Large vision",
+   "parent": "h"
+  },
+  {
+   "code": "hal",
+   "libelle": "Grande halle Livres audio",
+   "parent": "h"
+  },
+  {
+   "code": "hap",
+   "libelle": "Grande halle Fonds régional",
+   "parent": "h"
+  },
+  {
+   "code": "hda",
+   "libelle": "Grande halle Adultes CD",
+   "parent": "h"
+  },
+  {
+   "code": "he",
+   "libelle": "Grande halle Bib Ephémère",
+   "parent": "h"
+  },
+  {
+   "code": "hjbd",
+   "libelle": "Grande halle Jeune Public BD",
+   "parent": "h"
+  },
+  {
+   "code": "hjcd",
+   "libelle": "Grande halle Jeune Public CD",
+   "parent": "h"
+  },
+  {
+   "code": "hjd",
+   "libelle": "Grande halle Jeune Public Documentaires",
+   "parent": "h"
+  },
+  {
+   "code": "hjdd",
+   "libelle": "Grande halle Jeune Public Premiers documentaires",
+   "parent": "hjd"
+  },
+  {
+   "code": "hjfa",
+   "libelle": "Grande halle Jeune Public Albums",
+   "parent": "h"
+  },
+  {
+   "code": "hjfb",
+   "libelle": "Grande halle Jeune Public albums bébé",
+   "parent": "h"
+  },
+  {
+   "code": "hjfco",
+   "libelle": "Grande halle Jeune Public Contes",
+   "parent": "h"
+  },
+  {
+   "code": "hjfle",
+   "libelle": "Grande halle Jeune Public Langues étrangères",
+   "parent": "h"
+  },
+  {
+   "code": "hjfpl",
+   "libelle": "Grande halle Jeune Public Premières lectures",
+   "parent": "h"
+  },
+  {
+   "code": "hjfr",
+   "libelle": "Grande halle Jeune Public Romans",
+   "parent": "h"
+  },
+  {
+   "code": "hjfra",
+   "libelle": "Grande halle Jeune Public Romans Ado",
+   "parent": "hjfr"
+  },
+  {
+   "code": "hjfri",
+   "libelle": "Grande halle Jeune Public Romans Illustrés",
+   "parent": "hjfr"
+  },
+  {
+   "code": "hjn",
+   "libelle": "Grande halle Jeune Public Noel",
+   "parent": "h"
+  },
+  {
+   "code": "hjp",
+   "libelle": "Grande halle Jeune Public Périodiques",
+   "parent": "h"
+  },
+  {
+   "code": "hjv",
+   "libelle": "Grande Halle Jeune Public DVD",
+   "parent": "h"
+  },
+  {
+   "code": "hp",
+   "libelle": "Grande halle Périodiques",
+   "parent": "h"
+  },
+  {
+   "code": "hst",
+   "libelle": "Grande halle magasin",
+   "parent": "h"
+  },
+  {
+   "code": "hva",
+   "libelle": "Grande halle DVD adultes",
+   "parent": "h"
+  },
+  {
+   "code": "hzzzz",
+   "libelle": "Grande Halle-Erreur",
+   "parent": "h"
+  },
+  {
+   "code": "l",
+   "libelle": "La Ribambelle",
+   "parent": ""
+  },
+  {
+   "code": "labd",
+   "libelle": "La Ribambelle Adultes Bandes dessinées",
+   "parent": "l"
+  },
+  {
+   "code": "lad0",
+   "libelle": "La Ribambelle Adultes Documentaires",
+   "parent": "l"
+  },
+  {
+   "code": "lad1",
+   "libelle": "La Ribambelle Adultes Philosophie",
+   "parent": "l"
+  },
+  {
+   "code": "lad2",
+   "libelle": "La Ribambelle Adultes Religion",
+   "parent": "l"
+  },
+  {
+   "code": "lad3",
+   "libelle": "La Ribambelle Adultes Sciences sociales",
+   "parent": "l"
+  },
+  {
+   "code": "lad4",
+   "libelle": "La Ribambelle Adultes Langues",
+   "parent": "l"
+  },
+  {
+   "code": "lad5",
+   "libelle": "La Ribambelle Adultes Sciences",
+   "parent": "l"
+  },
+  {
+   "code": "lad6",
+   "libelle": "La Ribambelle Adultes Techniques",
+   "parent": "l"
+  },
+  {
+   "code": "lad7",
+   "libelle": "La Ribambelle Adultes Art",
+   "parent": "l"
+  },
+  {
+   "code": "lad79",
+   "libelle": "La Ribambelle Adultes Jeux et Sport",
+   "parent": "lad7"
+  },
+  {
+   "code": "lad8",
+   "libelle": "La Ribambelle Adultes Littérature",
+   "parent": "l"
+  },
+  {
+   "code": "ladg",
+   "libelle": "La Ribambelle Adultes Géographie",
+   "parent": "l"
+  },
+  {
+   "code": "ladh",
+   "libelle": "La Ribambelle Adultes Histoire",
+   "parent": "l"
+  },
+  {
+   "code": "ladu",
+   "libelle": "La Ribambelle Adultes Usuels",
+   "parent": "l"
+  },
+  {
+   "code": "lafb",
+   "libelle": "La Ribambelle Adultes Biographies",
+   "parent": "l"
+  },
+  {
+   "code": "lafc",
+   "libelle": "La Ribambelle Adultes Contes",
+   "parent": "l"
+  },
+  {
+   "code": "lafh",
+   "libelle": "La Ribambelle Adultes Humour",
+   "parent": "l"
+  },
+  {
+   "code": "lafle",
+   "libelle": "La Ribambelle Adultes Langues étrangères",
+   "parent": "l"
+  },
+  {
+   "code": "lafr",
+   "libelle": "La Ribambelle Adultes Romans",
+   "parent": "l"
+  },
+  {
+   "code": "lafrp",
+   "libelle": "La Ribambelle Adultes Romans policiers",
+   "parent": "lafr"
+  },
+  {
+   "code": "lafsf",
+   "libelle": "La Ribambelle Adultes Science-fiction",
+   "parent": "l"
+  },
+  {
+   "code": "lafv",
+   "libelle": "La Ribambelle Adultes LV Fiction",
+   "parent": "l"
+  },
+  {
+   "code": "lal",
+   "libelle": "La ribambelle Livres audio",
+   "parent": "l"
+  },
+  {
+   "code": "lap",
+   "libelle": "La Ribambelle Adultes Periodiques",
+   "parent": "l"
+  },
+  {
+   "code": "larv",
+   "libelle": "La Ribambelle Adultes Rayon vert",
+   "parent": "l"
+  },
+  {
+   "code": "lda",
+   "libelle": "La Ribambelle CD Adultes",
+   "parent": "l"
+  },
+  {
+   "code": "le",
+   "libelle": "La Ribambelle Bib éphémère",
+   "parent": "l"
+  },
+  {
+   "code": "ljbd",
+   "libelle": "La Ribambelle Jeune Public Bandes Dessinees",
+   "parent": "l"
+  },
+  {
+   "code": "ljcd",
+   "libelle": "La Ribambelle Jeune Public CD",
+   "parent": "l"
+  },
+  {
+   "code": "ljd0",
+   "libelle": "La Ribambelle Jeune Public Documentaires",
+   "parent": "l"
+  },
+  {
+   "code": "ljd1",
+   "libelle": "La Ribambelle Jeune Public Philosophie",
+   "parent": "l"
+  },
+  {
+   "code": "ljd2",
+   "libelle": "La Ribambelle Jeune Public Religion",
+   "parent": "l"
+  },
+  {
+   "code": "ljd3",
+   "libelle": "La Ribambelle Jeune Public Sciences sociales",
+   "parent": "l"
+  },
+  {
+   "code": "ljd4",
+   "libelle": "La Ribambelle Jeune Public Langues",
+   "parent": "l"
+  },
+  {
+   "code": "ljd5",
+   "libelle": "La Ribambelle Jeune Public Sciences",
+   "parent": "l"
+  },
+  {
+   "code": "ljd6",
+   "libelle": "La Ribambelle Jeune Public Techniques",
+   "parent": "l"
+  },
+  {
+   "code": "ljd7",
+   "libelle": "La Ribambelle Jeune Public Art",
+   "parent": "l"
+  },
+  {
+   "code": "ljd79",
+   "libelle": "La Ribambelle Jeune Public Jeux et sports",
+   "parent": "ljd7"
+  },
+  {
+   "code": "ljd8",
+   "libelle": "La Ribambelle Jeune Public Littérature",
+   "parent": "l"
+  },
+  {
+   "code": "ljdd",
+   "libelle": "La Ribambelle Jeune Public Premiers documentaires",
+   "parent": "l"
+  },
+  {
+   "code": "ljdg",
+   "libelle": "La Ribambelle Jeune Public Géographie",
+   "parent": "l"
+  },
+  {
+   "code": "ljdh",
+   "libelle": "La Ribambelle Jeune Public Histoire",
+   "parent": "l"
+  },
+  {
+   "code": "ljfa",
+   "libelle": "La Ribambelle Jeune Public Albums",
+   "parent": "l"
+  },
+  {
+   "code": "ljfb",
+   "libelle": "La Ribambelle Jeune Public albums bébé",
+   "parent": "l"
+  },
+  {
+   "code": "ljfco",
+   "libelle": "La Ribambelle Jeune Public Contes",
+   "parent": "l"
+  },
+  {
+   "code": "ljfle",
+   "libelle": "La Ribambelle Jeune Public Langues étrangères",
+   "parent": "l"
+  },
+  {
+   "code": "ljfpl",
+   "libelle": "La Ribambelle Jeune Public Premières lectures",
+   "parent": "l"
+  },
+  {
+   "code": "ljfr",
+   "libelle": "La Ribambelle Jeune Public Romans",
+   "parent": "l"
+  },
+  {
+   "code": "ljfra",
+   "libelle": "La Ribambelle Jeune Public Romans Ado",
+   "parent": "ljfr"
+  },
+  {
+   "code": "ljfri",
+   "libelle": "La Ribambelle Jeune Public Romans Illustrés",
+   "parent": "ljfr"
+  },
+  {
+   "code": "ljfrp",
+   "libelle": "La Ribambelle Jeune Public Romans policiers",
+   "parent": "ljfr"
+  },
+  {
+   "code": "ljfsf",
+   "libelle": "La Ribambelle Jeune Public Science fiction",
+   "parent": "l"
+  },
+  {
+   "code": "ljn",
+   "libelle": "La Ribambelle Jeune Public Noel",
+   "parent": "l"
+  },
+  {
+   "code": "ljp",
+   "libelle": "La Ribambelle Jeune Public Periodiques",
+   "parent": "l"
+  },
+  {
+   "code": "ljv",
+   "libelle": "La Ribambelle Jeune Public DVD",
+   "parent": "l"
+  },
+  {
+   "code": "lst",
+   "libelle": "La Ribambelle magasin",
+   "parent": "l"
+  },
+  {
+   "code": "lva",
+   "libelle": "La Ribambelle DVD Adultes",
+   "parent": "l"
+  },
+  {
+   "code": "lzzzz",
+   "libelle": "La Ribambelle-erreur",
+   "parent": "l"
+  },
+  {
+   "code": "m",
+   "libelle": "Centrale",
+   "parent": ""
+  },
+  {
+   "code": "ma",
+   "libelle": "Centrale Arts",
+   "parent": "m"
+  },
+  {
+   "code": "ma3",
+   "libelle": "Centrale Arts Mode",
+   "parent": "ma"
+  },
+  {
+   "code": "ma7",
+   "libelle": "Centrale Arts Art",
+   "parent": "ma"
+  },
+  {
+   "code": "ma79",
+   "libelle": "Centrale Arts Jeux",
+   "parent": "ma7"
+  },
+  {
+   "code": "maa",
+   "libelle": "Centrale Arts Danse",
+   "parent": "ma"
+  },
+  {
+   "code": "mabd",
+   "libelle": "Centrale Arts Bandes dessinées",
+   "parent": "ma"
+  },
+  {
+   "code": "mac",
+   "libelle": "Centrale Arts Cinéma",
+   "parent": "ma"
+  },
+  {
+   "code": "macp",
+   "libelle": "Centrale Arts Cinéma Presse",
+   "parent": "mac"
+  },
+  {
+   "code": "macvd",
+   "libelle": "Centrale Arts Cinéma DVD Documentaire",
+   "parent": "mac"
+  },
+  {
+   "code": "macvf",
+   "libelle": "Centrale  Arts Cinéma DVD Fiction",
+   "parent": "mac"
+  },
+  {
+   "code": "mad0",
+   "libelle": "Centrale  Arts Musique CD Musique du monde",
+   "parent": "ma"
+  },
+  {
+   "code": "mad09",
+   "libelle": "Centrale Arts Musique CD Chanson française",
+   "parent": "mad0"
+  },
+  {
+   "code": "mad1",
+   "libelle": "Centrale Arts Musique CD Jazz",
+   "parent": "ma"
+  },
+  {
+   "code": "mad1b",
+   "libelle": "Centrale Arts Musique CD Blues",
+   "parent": "mad1"
+  },
+  {
+   "code": "mad1f",
+   "libelle": "Centrale Arts Musique Cd Funk & r'n'b",
+   "parent": "mad1"
+  },
+  {
+   "code": "mad1g",
+   "libelle": "Centrale Arts Musique CD Gospel",
+   "parent": "mad1"
+  },
+  {
+   "code": "mad1v",
+   "libelle": "Centrale Arts Musique CD Jazz vocal",
+   "parent": "mad1"
+  },
+  {
+   "code": "mad2",
+   "libelle": "Centrale Arts Musique CD Rock",
+   "parent": "ma"
+  },
+  {
+   "code": "mad3",
+   "libelle": "Centrale Arts Musique CD Classique",
+   "parent": "ma"
+  },
+  {
+   "code": "mad3r",
+   "libelle": "Centrale Arts Musique CD Récitals",
+   "parent": "mad3"
+  },
+  {
+   "code": "mad5f",
+   "libelle": "Centrale Arts Musique CD Films",
+   "parent": "ma"
+  },
+  {
+   "code": "madv",
+   "libelle": "Centrale Arts Musique Vinyles",
+   "parent": "ma"
+  },
+  {
+   "code": "mah",
+   "libelle": "Centrale Arts Humour",
+   "parent": "ma"
+  },
+  {
+   "code": "mam",
+   "libelle": "Centrale Filature Arts Musique",
+   "parent": "ma"
+  },
+  {
+   "code": "mami",
+   "libelle": "Centrale Filature Arts Musique Partitions",
+   "parent": "mam"
+  },
+  {
+   "code": "mamp",
+   "libelle": "Centrale Filature Arts Musique Presse",
+   "parent": "mam"
+  },
+  {
+   "code": "mamvm",
+   "libelle": "Centrale Filature Arts Musique DVD musicaux",
+   "parent": "mam"
+  },
+  {
+   "code": "mas",
+   "libelle": "Centrale Filature Arts Spectacle",
+   "parent": "ma"
+  },
+  {
+   "code": "mat",
+   "libelle": "Centrale Filature Arts Théâtre",
+   "parent": "ma"
+  },
+  {
+   "code": "mburo",
+   "libelle": "Centrale Filature Bureau Centralisation",
+   "parent": "m"
+  },
+  {
+   "code": "mc",
+   "libelle": "Centrale Filature Civilisation",
+   "parent": "m"
+  },
+  {
+   "code": "mc1",
+   "libelle": "Centrale Filature Civilisation Philosophie",
+   "parent": "mc"
+  },
+  {
+   "code": "mc2",
+   "libelle": "Centrale Filature Civilisation Religion",
+   "parent": "mc"
+  },
+  {
+   "code": "mc3",
+   "libelle": "Centrale Filature Civilisation Ethnologie",
+   "parent": "mc"
+  },
+  {
+   "code": "mc9",
+   "libelle": "Centrale Filature Civilisation Histoire",
+   "parent": "mc"
+  },
+  {
+   "code": "mcs",
+   "libelle": "Centrale Filature Documentaires cube",
+   "parent": "mc"
+  },
+  {
+   "code": "me",
+   "libelle": "Centrale Bib Ephémère",
+   "parent": "m"
+  },
+  {
+   "code": "mea",
+   "libelle": "Centrale Bib Ephémère Salle Arts",
+   "parent": "me"
+  },
+  {
+   "code": "mei",
+   "libelle": "Centrale Bib Ephémère Actualité",
+   "parent": "me"
+  },
+  {
+   "code": "men",
+   "libelle": "Centrale Bib Ephémère Sapin",
+   "parent": "me"
+  },
+  {
+   "code": "mer",
+   "libelle": "Centrale Bib Ephémère zone automates",
+   "parent": "me"
+  },
+  {
+   "code": "mes",
+   "libelle": "Centrale Bib Ephémère documentaires nouveautés",
+   "parent": "me"
+  },
+  {
+   "code": "mg",
+   "libelle": "Centrale Magasins",
+   "parent": "m"
+  },
+  {
+   "code": "mg-1",
+   "libelle": "Centrale Magasins niv-1",
+   "parent": "mg"
+  },
+  {
+   "code": "mgca",
+   "libelle": "Centrale Magasins Nord Art",
+   "parent": "mg"
+  },
+  {
+   "code": "mgcbd",
+   "libelle": "Centrale Magasins Nord BD",
+   "parent": "mg"
+  },
+  {
+   "code": "mgcd",
+   "libelle": "Centrale Magasins Nord Documentaires",
+   "parent": "mg"
+  },
+  {
+   "code": "mgcj",
+   "libelle": "Centrale Magasins Nord Jeunesse",
+   "parent": "mg"
+  },
+  {
+   "code": "mgcjx",
+   "libelle": "Centrale Magasins Nord Jeux",
+   "parent": "mgcj"
+  },
+  {
+   "code": "mgcl",
+   "libelle": "Centrale Magasins Nord Littérature",
+   "parent": "mg"
+  },
+  {
+   "code": "mgclo",
+   "libelle": "Centrale Magasins Nord Romans LO",
+   "parent": "mgcl"
+  },
+  {
+   "code": "mgclv",
+   "libelle": "Centrale Magasins Nord Romans LV",
+   "parent": "mgcl"
+  },
+  {
+   "code": "mgcpm",
+   "libelle": "Centrale Magasins Nord Fonds Legs Aubry",
+   "parent": "mg"
+  },
+  {
+   "code": "mgcpr",
+   "libelle": "Centrale Magasins Nord Fonds régional",
+   "parent": "mg"
+  },
+  {
+   "code": "mgcr",
+   "libelle": "Centrale Magasins Nord Romans",
+   "parent": "mg"
+  },
+  {
+   "code": "mgcra",
+   "libelle": "Centrale Magasins Nord Romans Ados",
+   "parent": "mgcr"
+  },
+  {
+   "code": "mgcrp",
+   "libelle": "Centrale Magasins Nord Romans Policiers",
+   "parent": "mgcr"
+  },
+  {
+   "code": "mgcsf",
+   "libelle": "Centrale Magasins Nord Romans SF",
+   "parent": "mg"
+  },
+  {
+   "code": "mgcu",
+   "libelle": "Centrale Magasins Nord Usuels",
+   "parent": "mg"
+  },
+  {
+   "code": "mgcv",
+   "libelle": "Centrale Magasins Nord DVD fictions",
+   "parent": "mg"
+  },
+  {
+   "code": "mgdja",
+   "libelle": "Centrale Filature Magasins niv-1 fonds danse & opéra",
+   "parent": "mg"
+  },
+  {
+   "code": "mgl",
+   "libelle": "Centrale Filature Magasins niv-1 Bibliothèque Allemande",
+   "parent": "mg"
+  },
+  {
+   "code": "mgn",
+   "libelle": "Centrale Filature Magasins niv-1 Noël",
+   "parent": "mg"
+  },
+  {
+   "code": "mgo",
+   "libelle": "erreur",
+   "parent": "mg"
+  },
+  {
+   "code": "mgp",
+   "libelle": "Centrale Filature Magasins niv-1 Presse",
+   "parent": "mg"
+  },
+  {
+   "code": "mgrbd",
+   "libelle": "Centrale Réserve Nouveautés Bande dessinée",
+   "parent": "mg"
+  },
+  {
+   "code": "mgrd",
+   "libelle": "Centrale Réserve Documentaires",
+   "parent": "mg"
+  },
+  {
+   "code": "mgrdv",
+   "libelle": "Centrale Réserve Nouveautés DVD",
+   "parent": "mgrd"
+  },
+  {
+   "code": "mgre",
+   "libelle": "Centrale Réserve Nouveautés Emploi",
+   "parent": "mg"
+  },
+  {
+   "code": "mgrja",
+   "libelle": "Centrale Réserve Nouveautés Jeunesse Albums",
+   "parent": "mg"
+  },
+  {
+   "code": "mgrjb",
+   "libelle": "Centrale Réserve Nouveautés Jeunesse Albums bébé",
+   "parent": "mg"
+  },
+  {
+   "code": "mgrjm",
+   "libelle": "Centrale Réserve Nouveautés Jeunesse BD / Mangas",
+   "parent": "mg"
+  },
+  {
+   "code": "mgrjr",
+   "libelle": "Centrale Réserve Nouveautés Jeunesse Romans",
+   "parent": "mg"
+  },
+  {
+   "code": "mgrl",
+   "libelle": "Centrale Réserve Nouveautés Romans",
+   "parent": "mg"
+  },
+  {
+   "code": "mgrla",
+   "libelle": "Centrale Réserve Nouveautés Romans ado",
+   "parent": "mgrl"
+  },
+  {
+   "code": "mgrlo",
+   "libelle": "Centrale Réserve Nouveautés Langue originale",
+   "parent": "mgrl"
+  },
+  {
+   "code": "mgrnd",
+   "libelle": "Centrale Réserve Nouveautés Documentaires",
+   "parent": "mg"
+  },
+  {
+   "code": "mgrs",
+   "libelle": "Centrale Réserve Nouveautés Scolaire",
+   "parent": "mg"
+  },
+  {
+   "code": "mgrv",
+   "libelle": "Centrale Réserve Nouveautés Rayon vert",
+   "parent": "mg"
+  },
+  {
+   "code": "mgsm",
+   "libelle": "Centrale Filature Magasins niv-1 Métiers d'art",
+   "parent": "mg"
+  },
+  {
+   "code": "mi",
+   "libelle": "Centrale Filature Info/Actualités",
+   "parent": "m"
+  },
+  {
+   "code": "mip",
+   "libelle": "Centrale Filature Info/Actualités  Presse",
+   "parent": "mi"
+  },
+  {
+   "code": "mipr",
+   "libelle": "Centrale Filature Info/Actualités région",
+   "parent": "mip"
+  },
+  {
+   "code": "miprp",
+   "libelle": "Centrale Info/Actualités région Presse",
+   "parent": "mipr"
+  },
+  {
+   "code": "mipru",
+   "libelle": "Centrale Filature Info/Actualités région Usuels",
+   "parent": "mipr"
+  },
+  {
+   "code": "mj",
+   "libelle": "Centrale Filature Jeune Public",
+   "parent": "m"
+  },
+  {
+   "code": "mjbd",
+   "libelle": "Centrale Filature Jeune public bande dessinée",
+   "parent": "mj"
+  },
+  {
+   "code": "mjcd",
+   "libelle": "Centrale Filature Jeune Public CD",
+   "parent": "mj"
+  },
+  {
+   "code": "mjd0",
+   "libelle": "Centrale Filature Jeune Public Documentaires",
+   "parent": "mj"
+  },
+  {
+   "code": "mjd1",
+   "libelle": "Centrale Filature Jeune Public Philosophie",
+   "parent": "mj"
+  },
+  {
+   "code": "mjd2",
+   "libelle": "Centrale Filature Jeune Public Religion",
+   "parent": "mj"
+  },
+  {
+   "code": "mjd3",
+   "libelle": "Centrale Filature Jeune Public Société",
+   "parent": "mj"
+  },
+  {
+   "code": "mjd4",
+   "libelle": "Centrale Filature Jeune Public Langues",
+   "parent": "mj"
+  },
+  {
+   "code": "mjd5",
+   "libelle": "Centrale Filature Jeune Public Sciences",
+   "parent": "mj"
+  },
+  {
+   "code": "mjd6",
+   "libelle": "Centrale Filature Jeune Public Techniques",
+   "parent": "mj"
+  },
+  {
+   "code": "mjd7l",
+   "libelle": "Centrale Filature Jeune Public Art et Loisirs",
+   "parent": "mj"
+  },
+  {
+   "code": "mjd7s",
+   "libelle": "Centrale Filature Jeune Public Arts du spectacle",
+   "parent": "mj"
+  },
+  {
+   "code": "mjd8",
+   "libelle": "Centrale Filature Jeune Public Littérature",
+   "parent": "mj"
+  },
+  {
+   "code": "mjdd",
+   "libelle": "Centrale Filature Jeune Public Premiers documentaires",
+   "parent": "mj"
+  },
+  {
+   "code": "mjdf",
+   "libelle": "Centrale Filature Jeune Public Fonds professionnel",
+   "parent": "mj"
+  },
+  {
+   "code": "mjdgh",
+   "libelle": "Centrale Filature Jeune Public  Histoire Géographie",
+   "parent": "mj"
+  },
+  {
+   "code": "mjdu",
+   "libelle": "Centrale Filature Jeune Public Usuels",
+   "parent": "mj"
+  },
+  {
+   "code": "mjfa",
+   "libelle": "Centrale Filature Jeune Public Albums",
+   "parent": "mj"
+  },
+  {
+   "code": "mjfb",
+   "libelle": "Centrale Filature Jeune Public Albums bébé",
+   "parent": "mj"
+  },
+  {
+   "code": "mjfco",
+   "libelle": "Centrale Filature Jeune Public Contes",
+   "parent": "mj"
+  },
+  {
+   "code": "mjfle",
+   "libelle": "Centrale Filature Jeune Public Fiction Langues étrangères",
+   "parent": "mj"
+  },
+  {
+   "code": "mjflo",
+   "libelle": "Centrale Filature Jeune Public Langues originales",
+   "parent": "mj"
+  },
+  {
+   "code": "mjfp",
+   "libelle": "Centrale Filature Jeune Public Poésie",
+   "parent": "mj"
+  },
+  {
+   "code": "mjfpl",
+   "libelle": "Centrale Filature Jeune Public Premières lectures",
+   "parent": "mjfp"
+  },
+  {
+   "code": "mjfr",
+   "libelle": "Centrale Filature Jeune Public Romans",
+   "parent": "mj"
+  },
+  {
+   "code": "mjfri",
+   "libelle": "Centrale Filature Jeune Public Romans Illustrés",
+   "parent": "mjfr"
+  },
+  {
+   "code": "mjfrp",
+   "libelle": "Centrale Filature Jeune Public Romans policiers",
+   "parent": "mjfr"
+  },
+  {
+   "code": "mjfsf",
+   "libelle": "Centrale Filature Jeune Public Science-fiction",
+   "parent": "mj"
+  },
+  {
+   "code": "mjn",
+   "libelle": "Centrale Filature Jeune Public Noel",
+   "parent": "mj"
+  },
+  {
+   "code": "mjp",
+   "libelle": "Centrale Filature Jeune Public Périodiques",
+   "parent": "mj"
+  },
+  {
+   "code": "mjvd",
+   "libelle": "Centrale Filature Jeune Public documentaire DVD",
+   "parent": "mj"
+  },
+  {
+   "code": "mk",
+   "libelle": "Centrale Filature Adultes Livres audio",
+   "parent": "m"
+  },
+  {
+   "code": "mke",
+   "libelle": "Centrale Filature Adultes Livre Audio Eole",
+   "parent": "mk"
+  },
+  {
+   "code": "ml",
+   "libelle": "Centrale Filature Litterature",
+   "parent": "m"
+  },
+  {
+   "code": "mla",
+   "libelle": "Centrale Filature Littérature Albums",
+   "parent": "ml"
+  },
+  {
+   "code": "mlc",
+   "libelle": "Centrale Filature Littérature Contes",
+   "parent": "ml"
+  },
+  {
+   "code": "mll",
+   "libelle": "Centrale Filature Littérature Littérature",
+   "parent": "ml"
+  },
+  {
+   "code": "mllo",
+   "libelle": "Centrale Filature Littérature Langues Originales",
+   "parent": "mll"
+  },
+  {
+   "code": "mllv",
+   "libelle": "Centrale Filature Littérature Large Vision",
+   "parent": "mll"
+  },
+  {
+   "code": "mlp",
+   "libelle": "Centrale Filature Littérature Poésie",
+   "parent": "ml"
+  },
+  {
+   "code": "mlr",
+   "libelle": "Centrale Filature Littérature Romans",
+   "parent": "ml"
+  },
+  {
+   "code": "mlra",
+   "libelle": "Centrale Filature Littérature Romans Ado",
+   "parent": "mlr"
+  },
+  {
+   "code": "mlrp",
+   "libelle": "Centrale Filature Littérature Romans Policiers",
+   "parent": "mlr"
+  },
+  {
+   "code": "mlrsf",
+   "libelle": "Centrale Filature Littérature Romans Science Fiction",
+   "parent": "mlr"
+  },
+  {
+   "code": "mlt",
+   "libelle": "Centrale Filature Littérature Théâtre",
+   "parent": "ml"
+  },
+  {
+   "code": "mr",
+   "libelle": "Centrale Magasin Réseau",
+   "parent": "m"
+  },
+  {
+   "code": "mra",
+   "libelle": "Centrale Magasin réseau Adultes",
+   "parent": "mr"
+  },
+  {
+   "code": "mrad",
+   "libelle": "Centrale Magasin réseau Adultes CD",
+   "parent": "mra"
+  },
+  {
+   "code": "mralo",
+   "libelle": "Centrale Magasin réseau Adultes Langues Originales",
+   "parent": "mra"
+  },
+  {
+   "code": "mrav",
+   "libelle": "Centrale Magasin réseau Adultes DVD",
+   "parent": "mra"
+  },
+  {
+   "code": "mrfan",
+   "libelle": "Centrale Magasin réseau fonds animation",
+   "parent": "mr"
+  },
+  {
+   "code": "mrfp",
+   "libelle": "Centrale Magasin réseau fonds Boisnoyer",
+   "parent": "mr"
+  },
+  {
+   "code": "mrj",
+   "libelle": "Centrale Magasin réseau Jeune public",
+   "parent": "mr"
+  },
+  {
+   "code": "mrjcd",
+   "libelle": "Centrale Magasin Réseau Jeune public CD",
+   "parent": "mrj"
+  },
+  {
+   "code": "mrjfa",
+   "libelle": "Centrale Magasin Reseau Jeune public Albums",
+   "parent": "mrj"
+  },
+  {
+   "code": "mrjfb",
+   "libelle": "Centrale Magasin Réseau Jeune public Albums bébé",
+   "parent": "mrj"
+  },
+  {
+   "code": "mrjr",
+   "libelle": "Centrale Magasin Réseau Jeune public Romans",
+   "parent": "mrj"
+  },
+  {
+   "code": "mrjra",
+   "libelle": "Centrale Magasin Réseau Jeune public Romans Ados",
+   "parent": "mrjr"
+  },
+  {
+   "code": "mrjv",
+   "libelle": "Centrale Magasin Réseau DVD Jeune public",
+   "parent": "mrj"
+  },
+  {
+   "code": "mrp",
+   "libelle": "Centrale Magasin Réseau périodiques",
+   "parent": "mr"
+  },
+  {
+   "code": "mrr",
+   "libelle": "Centrale Magasin Réseau rotation",
+   "parent": "mr"
+  },
+  {
+   "code": "ms",
+   "libelle": "Centrale Société",
+   "parent": "m"
+  },
+  {
+   "code": "ms0",
+   "libelle": "Centrale Société Médias",
+   "parent": "ms"
+  },
+  {
+   "code": "ms3",
+   "libelle": "Centrale Société Sciences sociales",
+   "parent": "ms"
+  },
+  {
+   "code": "ms4",
+   "libelle": "Centrale Société Langues",
+   "parent": "ms"
+  },
+  {
+   "code": "ms6",
+   "libelle": "Centrale Société Entreprise",
+   "parent": "ms"
+  },
+  {
+   "code": "mse",
+   "libelle": "Centrale Société Emploi",
+   "parent": "ms"
+  },
+  {
+   "code": "msm",
+   "libelle": "Centrale Société Métiers du Livre",
+   "parent": "ms"
+  },
+  {
+   "code": "msrv",
+   "libelle": "Centrale Société Rayon vert",
+   "parent": "ms"
+  },
+  {
+   "code": "mss",
+   "libelle": "Centrale Société Scolaire",
+   "parent": "ms"
+  },
+  {
+   "code": "mt",
+   "libelle": "Centrale Sci et Tech",
+   "parent": "m"
+  },
+  {
+   "code": "mt15",
+   "libelle": "Centrale Sci/Tech Psychologie",
+   "parent": "mt"
+  },
+  {
+   "code": "mt5",
+   "libelle": "Centrale Sci/Tech Science",
+   "parent": "mt"
+  },
+  {
+   "code": "mt6",
+   "libelle": "Centrale Sci/Tech Techniques",
+   "parent": "mt"
+  },
+  {
+   "code": "mt7",
+   "libelle": "Centrale Sci/Tech Sport",
+   "parent": "mt"
+  },
+  {
+   "code": "mt9",
+   "libelle": "Centrale Sci/Tech Géographie",
+   "parent": "mt"
+  },
+  {
+   "code": "mzzzz",
+   "libelle": "Centrale-Erreur",
+   "parent": "m"
+  },
+  {
+   "code": "o",
+   "libelle": "Les Tilleuls",
+   "parent": ""
+  },
+  {
+   "code": "oabd",
+   "libelle": "Deux ormes Adultes bandes dessinées",
+   "parent": "o"
+  },
+  {
+   "code": "oabda",
+   "libelle": "Deux ormes Ados Bandes dessinées",
+   "parent": "oabd"
+  },
+  {
+   "code": "oad0",
+   "libelle": "Deux ormes Adultes Documentaires",
+   "parent": "o"
+  },
+  {
+   "code": "oad1",
+   "libelle": "Deux ormes Adultes Philosophie",
+   "parent": "o"
+  },
+  {
+   "code": "oad2",
+   "libelle": "Deux ormes Adultes Religion",
+   "parent": "o"
+  },
+  {
+   "code": "oad3",
+   "libelle": "Deux ormes Adultes Sciences sociales",
+   "parent": "o"
+  },
+  {
+   "code": "oad4",
+   "libelle": "Deux ormes Adultes Langues",
+   "parent": "o"
+  },
+  {
+   "code": "oad5",
+   "libelle": "Deux ormes Adultes Sciences",
+   "parent": "o"
+  },
+  {
+   "code": "oad6",
+   "libelle": "Deux ormes Adultes Techniques",
+   "parent": "o"
+  },
+  {
+   "code": "oad7",
+   "libelle": "Deux ormes Adultes Art",
+   "parent": "o"
+  },
+  {
+   "code": "oad79",
+   "libelle": "Deux ormes Adultes Sports & jeux",
+   "parent": "oad7"
+  },
+  {
+   "code": "oad8",
+   "libelle": "Deux ormes Adultes Littérature",
+   "parent": "o"
+  },
+  {
+   "code": "oadg",
+   "libelle": "Deux ormes Adultes Géographie",
+   "parent": "o"
+  },
+  {
+   "code": "oadh",
+   "libelle": "Deux ormes Adultes Histoire",
+   "parent": "o"
+  },
+  {
+   "code": "oadu",
+   "libelle": "Deux ormes Adultes  Usuels",
+   "parent": "o"
+  },
+  {
+   "code": "oaf",
+   "libelle": "Deux ormes Adultes Facile à Lire",
+   "parent": "o"
+  },
+  {
+   "code": "oafb",
+   "libelle": "Deux ormes Adultes Biographies",
+   "parent": "oaf"
+  },
+  {
+   "code": "oafh",
+   "libelle": "Deux ormes Adultes Humour",
+   "parent": "oaf"
+  },
+  {
+   "code": "oafr",
+   "libelle": "Deux ormes Adultes Romans",
+   "parent": "oaf"
+  },
+  {
+   "code": "oafrp",
+   "libelle": "Deux ormes Adultes Romans policiers",
+   "parent": "oafr"
+  },
+  {
+   "code": "oafsf",
+   "libelle": "Deux ormes Adultes Science-fiction",
+   "parent": "oaf"
+  },
+  {
+   "code": "oafv",
+   "libelle": "Deux ormes Adultes LV Fiction",
+   "parent": "oaf"
+  },
+  {
+   "code": "oal",
+   "libelle": "Deux ormes Adultes Livres Audio",
+   "parent": "o"
+  },
+  {
+   "code": "oarv",
+   "libelle": "Deux ormes Adultes Rayon vert",
+   "parent": "o"
+  },
+  {
+   "code": "oast",
+   "libelle": "Deux ormes Magasin Adultes",
+   "parent": "o"
+  },
+  {
+   "code": "oda",
+   "libelle": "Deux ormes adultes CD",
+   "parent": "o"
+  },
+  {
+   "code": "oe",
+   "libelle": "Deux ormes Bib Ephémère",
+   "parent": "o"
+  },
+  {
+   "code": "ojbd",
+   "libelle": "Deux ormes Jeune Public BD",
+   "parent": "o"
+  },
+  {
+   "code": "ojcd",
+   "libelle": "Deux ormes Jeune Public CD",
+   "parent": "o"
+  },
+  {
+   "code": "ojd0",
+   "libelle": "Deux ormes Jeune Public Documentaires",
+   "parent": "o"
+  },
+  {
+   "code": "ojd1",
+   "libelle": "Deux ormes Jeune Public Philosophie",
+   "parent": "o"
+  },
+  {
+   "code": "ojd2",
+   "libelle": "Deux ormes Jeune Public Religion",
+   "parent": "o"
+  },
+  {
+   "code": "ojd3",
+   "libelle": "Deux ormes Jeune Public Sciences sociales",
+   "parent": "o"
+  },
+  {
+   "code": "ojd4",
+   "libelle": "Deux ormes Jeune Public Langues",
+   "parent": "o"
+  },
+  {
+   "code": "ojd5",
+   "libelle": "Deux ormes Jeune Public Sciences",
+   "parent": "o"
+  },
+  {
+   "code": "ojd6",
+   "libelle": "Deux ormes Jeune Public Techniques",
+   "parent": "o"
+  },
+  {
+   "code": "ojd7",
+   "libelle": "Deux ormes Jeune Public Art",
+   "parent": "o"
+  },
+  {
+   "code": "ojd79",
+   "libelle": "Les Tilleuls Jeune Public Jeux et sports",
+   "parent": "ojd7"
+  },
+  {
+   "code": "ojd8",
+   "libelle": "Deux ormes Jeune Public Littérature",
+   "parent": "o"
+  },
+  {
+   "code": "ojdd",
+   "libelle": "Les Tilleuls Jeune Public Premiers documentaires",
+   "parent": "o"
+  },
+  {
+   "code": "ojdg",
+   "libelle": "Deux ormes Jeune Public Géographie",
+   "parent": "o"
+  },
+  {
+   "code": "ojdh",
+   "libelle": "Deux ormes Jeune Public Histoire",
+   "parent": "o"
+  },
+  {
+   "code": "ojfa",
+   "libelle": "Deux ormes Jeune Public Albums",
+   "parent": "o"
+  },
+  {
+   "code": "ojfb",
+   "libelle": "Deux ormes Jeune Public Albums bébé",
+   "parent": "o"
+  },
+  {
+   "code": "ojfco",
+   "libelle": "Deux ormes Jeune Public Contes",
+   "parent": "o"
+  },
+  {
+   "code": "ojfle",
+   "libelle": "Deux ormes Jeune Public Langues étrangères",
+   "parent": "o"
+  },
+  {
+   "code": "ojfpl",
+   "libelle": "Deux ormes Jeune Public Premières lectures",
+   "parent": "o"
+  },
+  {
+   "code": "ojfr",
+   "libelle": "Deux ormes Jeune Public Romans",
+   "parent": "o"
+  },
+  {
+   "code": "ojfra",
+   "libelle": "Deux ormes Jeune Public Romans Ado",
+   "parent": "ojfr"
+  },
+  {
+   "code": "ojfri",
+   "libelle": "Les Tilleuls Jeune Public Romans Illustrés",
+   "parent": "ojfr"
+  },
+  {
+   "code": "ojfrp",
+   "libelle": "Deux ormes Jeune Public Romans policiers",
+   "parent": "ojfr"
+  },
+  {
+   "code": "ojfsf",
+   "libelle": "Deux ormes Jeune Public Science-fiction",
+   "parent": "o"
+  },
+  {
+   "code": "ojn",
+   "libelle": "Les Tilleuls Jeune Public Noel",
+   "parent": "o"
+  },
+  {
+   "code": "ojp",
+   "libelle": "Les Tilleuls Jeune Public Périodiques",
+   "parent": "o"
+  },
+  {
+   "code": "ojst",
+   "libelle": "Les Tilleuls Magasin Jeune public",
+   "parent": "o"
+  },
+  {
+   "code": "ojv",
+   "libelle": "Les Tilleuls Jeune Public DVD",
+   "parent": "o"
+  },
+  {
+   "code": "opa",
+   "libelle": "Deux ormes Périodiques adultes",
+   "parent": "o"
+  },
+  {
+   "code": "ova",
+   "libelle": "Deux ormes adultes DVD",
+   "parent": "o"
+  },
+  {
+   "code": "ozzzz",
+   "libelle": "Les Tilleuls-Erreur",
+   "parent": "o"
+  },
+  {
+   "code": "p",
+   "libelle": "Boisnoyer",
+   "parent": ""
+  },
+  {
+   "code": "pa",
+   "libelle": "Boisnoyer Adulte",
+   "parent": "p"
+  },
+  {
+   "code": "pap",
+   "libelle": "Boisnoyer Adultes Périodiques",
+   "parent": "pa"
+  },
+  {
+   "code": "pe",
+   "libelle": "Boisnoyer Ephémère",
+   "parent": "p"
+  },
+  {
+   "code": "pj",
+   "libelle": "Boisnoyer Jeune Public",
+   "parent": "p"
+  },
+  {
+   "code": "pjn",
+   "libelle": "Boisnoyer Jeune Public Noel",
+   "parent": "pj"
+  },
+  {
+   "code": "pjp",
+   "libelle": "Boisnoyer Jeune Public Périodiques",
+   "parent": "pj"
+  },
+  {
+   "code": "v",
+   "libelle": "Réserve patrimoniale",
+   "parent": ""
+  },
+  {
+   "code": "va",
+   "libelle": "Réserve patrimoniale Fonds ancien",
+   "parent": "v"
+  },
+  {
+   "code": "vb",
+   "libelle": "Réserve patrimoniale Fonds du Vieux-Pont",
+   "parent": "v"
+  },
+  {
+   "code": "vc",
+   "libelle": "Réserve patrimoniale Pièces",
+   "parent": "v"
+  },
+  {
+   "code": "vd",
+   "libelle": "Réserve patrimoniale Fonds Marceline Ferrand",
+   "parent": "v"
+  },
+  {
+   "code": "ve",
+   "libelle": "Réserve patrimoniale Fonds des Tilleuls",
+   "parent": "v"
+  },
+  {
+   "code": "vff",
+   "libelle": "Réserve patrimoniale Fonds Livre d'artiste",
+   "parent": "v"
+  },
+  {
+   "code": "vi",
+   "libelle": "Réserve patrimoniale Fonds Chêneval",
+   "parent": "v"
+  },
+  {
+   "code": "vk",
+   "libelle": "Réserve patrimoniale Fonds Mont-Rivage",
+   "parent": "v"
+  },
+  {
+   "code": "vl",
+   "libelle": "Réserve patrimoniale Atlas",
+   "parent": "v"
+  },
+  {
+   "code": "vm",
+   "libelle": "Réserve patrimoniale Fonds Animations",
+   "parent": "v"
+  },
+  {
+   "code": "vma",
+   "libelle": "Réserve patrimoniale Réserve Métiers d'art",
+   "parent": "vm"
+  },
+  {
+   "code": "vo",
+   "libelle": "Réserve patrimoniale Fonds Boissy",
+   "parent": "v"
+  },
+  {
+   "code": "vp",
+   "libelle": "Réserve patrimoniale Periodiques",
+   "parent": "v"
+  },
+  {
+   "code": "vppr",
+   "libelle": "Réserve patrimoniale région Periodiques",
+   "parent": "vp"
+  },
+  {
+   "code": "vpr",
+   "libelle": "Réserve patrimoniale Fonds régional",
+   "parent": "vp"
+  },
+  {
+   "code": "vr",
+   "libelle": "Réserve patrimoniale (réserve Filature)",
+   "parent": "v"
+  },
+  {
+   "code": "vrh",
+   "libelle": "Réserve patrimoniale (réserve Filature) Fonds Hostache",
+   "parent": "vr"
+  },
+  {
+   "code": "vri",
+   "libelle": "Réserve patrimoniale (réserve Filature)Fonds Isaac",
+   "parent": "vr"
+  },
+  {
+   "code": "vrm",
+   "libelle": "Réserve patrimoniale (réserve Filature) Fonds Méry",
+   "parent": "vr"
+  },
+  {
+   "code": "vrp",
+   "libelle": "Réserve patrimoniale (réserve Filature) Périodiques",
+   "parent": "vr"
+  },
+  {
+   "code": "vrr",
+   "libelle": "Réserve patrimoniale (réserve Filature) Fonds Roth",
+   "parent": "vr"
+  },
+  {
+   "code": "vsa",
+   "libelle": "Réserve patrimoniale Maîtrise Saint-Sauveur",
+   "parent": "v"
+  },
+  {
+   "code": "vt",
+   "libelle": "Réserve patrimoniale cartes",
+   "parent": "v"
+  },
+  {
+   "code": "vu",
+   "libelle": "Réserve patrimoniale Usuels Salle de consultation",
+   "parent": "v"
+  },
+  {
+   "code": "vum",
+   "libelle": "Réserve patrimoniale Usuels bureaux",
+   "parent": "vu"
+  },
+  {
+   "code": "vup",
+   "libelle": "Réserve patrimoniale Périodiques salle de consultation",
+   "parent": "vu"
+  },
+  {
+   "code": "vy",
+   "libelle": "Réserve patrimoniale Fonds Arbaud",
+   "parent": "v"
+  },
+  {
+   "code": "xpeb",
+   "libelle": "Documents emprunts PEB",
+   "parent": ""
+  },
+  {
+   "code": "zzzzz",
+   "libelle": "Erreur",
+   "parent": ""
+  }
+ ],
+ "statuts_exemplaire": [
+  {
+   "code": "b",
+   "libelle": "RESERVATION -"
+  },
+  {
+   "code": "c",
+   "libelle": "RÉCLAMÉ"
+  },
+  {
+   "code": "d",
+   "libelle": "INCOMPLET"
+  },
+  {
+   "code": "f",
+   "libelle": "EN CARTON - VAUDRIMONT"
+  },
+  {
+   "code": "h",
+   "libelle": "RESERVED FOR ANIMATION"
+  },
+  {
+   "code": "n",
+   "libelle": "BILLED -"
+  },
+  {
+   "code": "p",
+   "libelle": "SUPPRIME"
+  },
+  {
+   "code": "s",
+   "libelle": "RECHERCHE"
+  },
+  {
+   "code": "y",
+   "libelle": "NON RENDU"
+  },
+  {
+   "code": "!",
+   "libelle": "DISPONIBLE -"
+  },
+  {
+   "code": "c",
+   "libelle": "TRI"
+  },
+  {
+   "code": "e",
+   "libelle": "EQUIPEMENT"
+  },
+  {
+   "code": "g",
+   "libelle": "Closed library"
+  },
+  {
+   "code": "m",
+   "libelle": "MANQUANT-"
+  },
+  {
+   "code": "o",
+   "libelle": "LIB USE ONLY-"
+  },
+  {
+   "code": "r",
+   "libelle": "REPARATION"
+  },
+  {
+   "code": "t",
+   "libelle": "EN TRANSIT -"
+  },
+  {
+   "code": "z",
+   "libelle": "DÉCLARÉ RENDU -"
+  }
+ ],
+ "types_exemplaire": [
+  "Disque vinyle",
+  "Disque compact jeunesse",
+  "Disque compact adulte",
+  "Cédérom",
+  "DVD musical",
+  "Livre adulte",
+  "Livre jeunesse",
+  "Périodique adulte",
+  "Périodique jeunesse",
+  "Vidéo K7",
+  "Livre adu-jeu",
+  "Partition",
+  "DVD Fiction adulte",
+  "Carte imprimée",
+  "Exclu du prêt",
+  "DVD Fiction jeunesse",
+  "CD Textes lus Daisy",
+  "CD Textes lus jeunesse",
+  "CD Textes lus adulte",
+  "CD Textes lus MP3",
+  "Large vision",
+  "DVD DOC adulte",
+  "DVD DOC jeunesse",
+  "Jeu pour la jeunesse",
+  "Victor Reader",
+  "Liseuse",
+  "Tablette",
+  "PEB"
+ ],
+ "types_lecteur": [
+  "Adolescent 11-17 ans",
+  "Adultes 18+",
+  "Empêchés de lire",
+  "Collectivité jeunesse",
+  "Collectivité adultes",
+  "Consultation sur place -18 ans",
+  "Consultation sur place 18+",
+  "Jeune public 0-10 ans",
+  "Carte Mis de côté 48H",
+  "Carte Interne-Bib/Archives",
+  "Non util"
+ ]
+}

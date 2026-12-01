@@ -1,0 +1,9 @@
+// Le lecteur monte et démonte sa clé USB. Le disque du poste reste hors d'atteinte : seuls les supports amovibles passent.
+polkit.addRule(function (action, subject) {
+  if (subject.user === "kiosk" &&
+      (action.id === "org.freedesktop.udisks2.filesystem-mount" ||
+       action.id === "org.freedesktop.udisks2.filesystem-unmount-others" ||
+       action.id === "org.freedesktop.udisks2.eject-media")) {
+    return polkit.Result.YES;
+  }
+});

@@ -1,0 +1,50 @@
+name: Analyse de sécurité (SAST)
+
+# Analyse statique du code à chaque push et pull request sur la branche principale.
+# Deux outils complémentaires : Bandit (vulnérabilités Python) et Semgrep (règles OWASP / sécurité).
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  bandit:
+    name: Bandit (Python)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Installer Bandit
+        run: pip install bandit
+      - name: Analyse Bandit (api/)
+        # -ll : sévérités moyennes et hautes ; -ii : confiance moyenne/haute.
+        # Exclusions documentées (bruit confirmé, pas des vulnérabilités) :
+        #   B608 : requêtes SQL paramétrées (valeurs via %s, l'enveloppe f-string ne sert qu'à
+        #          construire les listes de placeholders « IN (...) ») ;
+        #   B314 : parsing XML durci au runtime par defusedxml.defuse_stdlib() (cf. main.py) ;
+        #   B310 : urlopen sur des URL contrôlées (config admin, endpoints SRU/OAI/BnF) ;
+        #   B108 : /tmp utilisé uniquement dans des scripts de benchmark hors runtime.
+        # Les scripts de benchmark/édition de rapports ne font pas partie de la surface applicative.
+        run: >
+          bandit -r api/ -ll -ii
+          --skip B608,B314,B310,B108
+          --exclude api/benchmark_bnf_full.py,api/benchmark_indexation.py,api/generate_report_from_run.py
+
+  semgrep:
+    name: Semgrep (OWASP)
+    runs-on: ubuntu-latest
+    container:
+      image: returntocorp/semgrep
+    # Report-only pour l'instant (le jeu de règles OWASP est large) : Semgrep remonte les
+    # signalements sans bloquer. Bandit reste le garde-fou bloquant. À durcir (--error) une
+    # fois le bruit de fond trié.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Analyse Semgrep
+        run: semgrep scan --config p/python --config p/owasp-top-ten

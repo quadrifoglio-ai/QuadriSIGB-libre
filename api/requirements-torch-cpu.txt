@@ -1,0 +1,28 @@
+# Torch — variante processeur, épinglée.
+#
+# Le service API ne dispose d'aucune carte graphique, ni en développement ni
+# chez les clients : toutes les fonctions d'apprentissage automatique du produit
+# (recherche sémantique sur les notices, recherche visuelle CLIP) s'exécutent
+# sur processeur. La variante par défaut publiée sur PyPI est compilée pour
+# CUDA et embarque 2,7 Go de bibliothèques NVIDIA plus 0,7 Go de Triton qui ne
+# sont jamais chargés à l'exécution.
+#
+# Ce fichier s'installe AVANT requirements.txt, et depuis l'index dédié aux
+# roues processeur :
+#
+#   pip install --index-url https://download.pytorch.org/whl/cpu \
+#       -r requirements-torch-cpu.txt
+#
+# sentence-transformers demande « torch>=1.11.0 » sans borne haute. En trouvant
+# torch déjà satisfait, la résolution qui suit ne redescend pas la variante CUDA
+# depuis PyPI.
+#
+# La version est épinglée explicitement, suffixe local « +cpu » compris : une
+# variante processeur qui redeviendrait GPU à la construction suivante ferait
+# revenir les 3,4 Go sans que personne ne le voie. Le Dockerfile vérifie
+# d'ailleurs l'absence de pilote GPU juste après l'installation, et la
+# construction échoue si la variante CUDA est revenue.
+#
+# Pour relever la version : vérifier que la roue existe bien pour la version de
+# Python de l'image sur https://download.pytorch.org/whl/cpu/torch/
+torch==2.13.0+cpu

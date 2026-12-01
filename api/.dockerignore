@@ -1,0 +1,23 @@
+# Ce que la construction ne doit pas emporter dans l'image.
+#
+# Ces répertoires n'existent que sur le poste de développement, où le conteneur
+# les a remplis en tournant. Rien ici n'est suivi par le gestionnaire de
+# versions ; tout est recréé à l'exécution, et les montages du fichier de
+# composition prennent le relais en service.
+
+# Index sémantique et visuel. C'est le plus dangereux des quatre : embarquer
+# l'index d'une base de développement livrerait à l'établissement une table de
+# correspondance vers des identifiants de notices qui n'existent pas chez lui.
+# La recherche rendrait alors des résultats vides ou faux, sans erreur, jusqu'à
+# la première réindexation complète.
+data/
+
+# Fichiers déposés par les agents : couvertures, images de notices, IIIF.
+uploads/
+
+# État de la préproduction, propre au poste.
+preprod_state/
+
+# Octets compilés de Python, reconstruits à l'import.
+__pycache__/
+*.pyc

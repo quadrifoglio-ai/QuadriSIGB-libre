@@ -1,0 +1,262 @@
+# Pile de production. Chaque service tourne sans privilège : compte numérique non nul,
+# aucune capacité du noyau, aucune élévation, processus d'initialisation et contrôle de santé.
+# Tout port se publie sur la boucle locale ; le frontal de l'hôte joint l'interface par le
+# réseau de la pile. Ce fichier passe la porte de déploiement tel quel.
+#
+# Les données vivent dans des volumes nommés : un volume neuf hérite du propriétaire que
+# l'image a posé sur son dossier, le compte 10001 y écrit donc dès la première installation.
+# Un établissement qui range ses données sur un volume chiffré nomme ses dossiers par les
+# variables QS_VOLUME_* de son fichier .env (voir exploitation/README.md) ; il crée alors
+# lui-même ces dossiers, propriété du compte 10001 (999 pour la base).
+#
+# Services optionnels, chacun dans son fichier, à ajouter par -f :
+#   docker-compose.z3950.yml        serveur Z39.50
+#   docker-compose.opensearch.yml   second moteur d'index
+#   docker-compose.bi.yml           module décisionnel
+services:
+  db:
+    # Compte mysql de l'image : son point d'entrée accepte de démarrer sans root dès lors
+    # que le dossier de données lui appartient.
+    image: mariadb:10.6@sha256:16092512d3b105aca86586a12c704a89e8f33e369cfc164f00d11baa923504e9
+    container_name: quadrisigb-db
+    restart: always
+    user: "999:999"
+    init: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    # Chaque processus de l'API ouvre son propre bassin de connexions : quatre
+    # processus et un bassin de douze en demandent quarante-huit, auxquelles
+    # s'ajoutent les tâches planifiées et les outils d'administration. Les cent
+    # cinquante et une connexions du réglage d'origine ne suffisaient plus.
+    command: --max-connections=300
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASS:?DB_PASS absent du fichier .env}
+      MYSQL_DATABASE: quadrisigb_db
+    volumes:
+      - ${QS_VOLUME_BASE:-mysql_data}:/var/lib/mysql
+    ports:
+      - "127.0.0.1:8564:3306"
+    # mariadb-admin ping rend 0 dès que le serveur répond, sans ouvrir de session : la sonde
+    # n'a besoin d'aucun secret et vaut aussi pour une base née avant la sonde de l'image.
+    healthcheck:
+      test: ["CMD-SHELL", "mariadb-admin ping --silent -h 127.0.0.1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+
+  adminer:
+    image: adminer@sha256:41898b976011fd87f2d3037366ad97f7d89fddfebc8aa8b3a7d77d0c465aa37b
+    container_name: quadrisigb-adminer
+    restart: always
+    user: "100:101"
+    init: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    ports:
+      - "127.0.0.1:8565:8080"
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@fsockopen('127.0.0.1', 8080) ? 0 : 1);"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    depends_on:
+      - db
+
+  meilisearch:
+    build: ./meilisearch
+    container_name: quadrisigb-meili
+    restart: always
+    user: "10001:10001"
+    init: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      - MEILI_MASTER_KEY=${MEILI_KEY:?MEILI_KEY absent du fichier .env}
+      - MEILI_NO_ANALYTICS=true
+    volumes:
+      - ${QS_VOLUME_INDEX:-meili_data}:/meili_data
+    ports:
+      - "127.0.0.1:8566:7700"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:7700/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+
+  api:
+    build: ./api
+    container_name: quadrisigb-api
+    restart: always
+    user: "10001:10001"
+    init: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    # Le code vient de l'image et reste en lecture seule ; seuls les volumes ci-dessous
+    # s'écrivent. Les envois volumineux passent par TMPDIR, sur disque : en mémoire, ils
+    # compteraient dans le plafond du conteneur.
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m,mode=1777
+    # Plafond mémoire : une dérive de l'API ne doit jamais pouvoir asphyxier la
+    # machine et emporter les autres services avec elle.
+    mem_limit: 1536m
+    ports:
+      - "127.0.0.1:8561:8000"
+    environment:
+      - QSIGB_ENV=${QSIGB_ENV:-prod}
+      # Nombre de processus de service. Chacun charge les modèles de recherche en
+      # mémoire : une machine étroite en demande un ou deux, un serveur dédié quatre.
+      - API_WORKERS=${API_WORKERS:-4}
+      # Mandataires de confiance devant l'API : le frontal TLS, puis le nginx de l'image frontend.
+      # Une installation dont le frontal joint l'API directement déclare 1 (install.sh le fait).
+      # Trop haut, le visiteur choisit son adresse ; trop bas, tous partagent le même compteur.
+      - QSIGB_MANDATAIRES_CONFIANCE=${QSIGB_MANDATAIRES_CONFIANCE:-2}
+      - TMPDIR=/app/temporaire
+      - DB_HOST=db
+      - DB_NAME=quadrisigb_db
+      - DB_USER=root
+      - DB_PASS=${DB_PASS:?DB_PASS absent du fichier .env}
+      - SECRET_KEY=${SECRET_KEY:?SECRET_KEY absent du fichier .env}
+      - QSIGB_SECRET_ENC_KEY=${QSIGB_SECRET_ENC_KEY:-}
+      - MEILI_URL=http://meilisearch:7700
+      - MEILI_KEY=${MEILI_KEY:?MEILI_KEY absent du fichier .env}
+      - OPENSEARCH_URL=${OPENSEARCH_URL:-http://opensearch:9200}
+      - OPENSEARCH_USER=${OPENSEARCH_USER:-}
+      - OPENSEARCH_PASSWORD=${OPENSEARCH_PASSWORD:-}
+      - GOOGLE_BOOKS_KEY=${GOOGLE_BOOKS_KEY:-}
+      - SMTP_HOST=${SMTP_HOST:-}
+      - SMTP_PORT=${SMTP_PORT:-587}
+      - SMTP_USER=${SMTP_USER:-}
+      - SMTP_PASS=${SMTP_PASS:-}
+      - SMTP_FROM=${SMTP_FROM:-}
+      - PUBLIC_BASE_URL=${PUBLIC_BASE_URL:-}
+      - NOM_BIBLIOTHEQUE=${NOM_BIBLIOTHEQUE:-la bibliothèque}
+      - PREPROD_URL=${PREPROD_URL:-}
+      # Supervision de sécurité : destinataires des alertes, garde-fous d'une démonstration.
+      - SIEM_NOTIFICATION=${SIEM_NOTIFICATION:-1}
+      - SIEM_ALERTE_EMAIL=${SIEM_ALERTE_EMAIL:-}
+      - SIEM_DOMAINES_AUTORISES=${SIEM_DOMAINES_AUTORISES:-}
+      # Réseaux internes que l'hébergeur ouvre aux sorties du serveur, en notation CIDR (vide : aucun).
+      - QS_SORTIE_RESEAUX_AUTORISES=${QS_SORTIE_RESEAUX_AUTORISES:-}
+    volumes:
+      - ${QS_VOLUME_FICHIERS:-uploads}:/app/uploads
+      - ${QS_VOLUME_SEMANTIQUE:-semantic_data}:/app/data/semantic
+      - ${QS_VOLUME_CLIP:-clip_data}:/app/data/clip
+      - ${QS_VOLUME_PREPROD:-preprod_state}:/app/preprod_state
+      # Paquets de reprise et archives de réversibilité : données personnelles, hors du
+      # dossier servi.
+      - ${QS_VOLUME_REPRISE:-reprise_paquets}:/app/reprise_paquets
+      - ${QS_VOLUME_REVERSIBILITE:-reversibilite}:/app/reversibilite
+      # Dépôt des connecteurs de reprise, en lecture : sans lui, la console reçoit seulement des paquets.
+      - temporaire:/app/temporaire
+    # Aucun accès au démon de conteneurs : ce service reçoit le trafic public, et
+    # la socket du démon vaut les droits d'administration de la machine entière,
+    # y compris en lecture seule — le drapeau protège le fichier, pas les
+    # commandes qui passent par lui. L'exploitation des services relève de
+    # l'hébergeur, par le shell d'administration.
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/api/health', timeout=8)"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      # Le démarrage rejoue les migrations et charge les modèles de recherche.
+      start_period: 240s
+    depends_on:
+      - db
+      - meilisearch
+
+  frontend:
+    build: ./frontend
+    container_name: quadrisigb-frontend
+    restart: always
+    user: "10001:10001"
+    init: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    tmpfs:
+      - /tmp:size=128m,mode=1777
+    ports:
+      - "127.0.0.1:8560:80"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/index.html"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    depends_on:
+      - api
+
+  # SIP2 et sa terminaison TLS parlent aux automates de prêt : un établissement qui les
+  # raccorde depuis son réseau règle QS_ECOUTE_SIP2 et QS_ECOUTE_SIP2_TLS dans son fichier
+  # .env, sur l'adresse de l'interface qui les reçoit.
+  sip2:
+    build: ./sip2
+    container_name: quadrisigb-sip2
+    restart: always
+    user: "10001:10001"
+    init: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    ports:
+      - "${QS_ECOUTE_SIP2:-127.0.0.1}:6001:6001"
+    environment:
+      - DB_HOST=db
+      - DB_NAME=quadrisigb_db
+      - DB_USER=root
+      - DB_PASS=${DB_PASS:?DB_PASS absent du fichier .env}
+      - SIP2_INSTITUTION_ID=${SIP2_INSTITUTION_ID:-QUADRISIGB}
+      - SIP2_LIBRARY_NAME=${SIP2_LIBRARY_NAME:-QuadriSIGB}
+      - SIP2_ACS_LOGIN=${SIP2_ACS_LOGIN:-sip2}
+      - SIP2_ACS_PASSWORD=${SIP2_ACS_PASSWORD:?SIP2_ACS_PASSWORD absent du fichier .env}
+      - SIP2_DEFAULT_SITE=${SIP2_DEFAULT_SITE:-1}
+      - LOG_LEVEL=INFO
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 6001), 3).close()"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
+    depends_on:
+      - db
+
+  sip2-stunnel:
+    build: ./sip2/stunnel
+    container_name: quadrisigb-sip2-stunnel
+    restart: always
+    user: "10001:10001"
+    init: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    ports:
+      - "${QS_ECOUTE_SIP2_TLS:-127.0.0.1}:1995:1995"
+    volumes:
+      - sip2-certs:/certs
+    healthcheck:
+      test: ["CMD", "nc", "-z", "127.0.0.1", "1995"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    depends_on:
+      - sip2
+
+volumes:
+  mysql_data:
+  meili_data:
+  uploads:
+  semantic_data:
+  clip_data:
+  preprod_state:
+  reprise_paquets:
+  reversibilite:
+  temporaire:
+  sip2-certs:

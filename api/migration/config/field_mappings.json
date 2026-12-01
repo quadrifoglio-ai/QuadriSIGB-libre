@@ -1,0 +1,520 @@
+{
+ "Notices (a)": [
+  {
+   "source": "Numéro de notice (a)",
+   "cible": ""
+  },
+  {
+   "source": "Dernière Maj",
+   "cible": ""
+  },
+  {
+   "source": "Crée :",
+   "cible": ""
+  },
+  {
+   "source": "Révisions",
+   "cible": ""
+  },
+  {
+   "source": "Type Marc",
+   "cible": ""
+  },
+  {
+   "source": "Code Aut. 1",
+   "cible": ""
+  },
+  {
+   "source": "Code Aut. 2",
+   "cible": ""
+  },
+  {
+   "source": "Masquer autorité",
+   "cible": ""
+  },
+  {
+   "source": "Label Unimarc",
+   "cible": ""
+  },
+  {
+   "source": "Et tous les champs unimarc",
+   "cible": ""
+  }
+ ],
+ "Notices bib (b)": [
+  {
+   "source": "Numéro de notice (b)",
+   "cible": ""
+  },
+  {
+   "source": "Dernière Maj",
+   "cible": ""
+  },
+  {
+   "source": "Crée :",
+   "cible": ""
+  },
+  {
+   "source": "Révisions",
+   "cible": ""
+  },
+  {
+   "source": "Langue",
+   "cible": ""
+  },
+  {
+   "source": "Saut",
+   "cible": ""
+  },
+  {
+   "source": "Localisation",
+   "cible": ""
+  },
+  {
+   "source": "Date de catalogage",
+   "cible": ""
+  },
+  {
+   "source": "Niveau Bib",
+   "cible": ""
+  },
+  {
+   "source": "Type de doc",
+   "cible": ""
+  },
+  {
+   "source": "Code de gestion",
+   "cible": ""
+  },
+  {
+   "source": "Pays",
+   "cible": ""
+  },
+  {
+   "source": "Type Marc",
+   "cible": ""
+  },
+  {
+   "source": "Label Unimarc",
+   "cible": ""
+  },
+  {
+   "source": "Localisation",
+   "cible": ""
+  },
+  {
+   "source": "Et tous les champs unimarc",
+   "cible": ""
+  }
+ ],
+ "Notices cardex (c)": [
+  {
+   "source": "Numéro de notice (i)",
+   "cible": ""
+  },
+  {
+   "source": "Dernière Maj",
+   "cible": ""
+  },
+  {
+   "source": "Crée :",
+   "cible": ""
+  },
+  {
+   "source": "Révisions",
+   "cible": ""
+  },
+  {
+   "source": "Type étiquette",
+   "cible": ""
+  },
+  {
+   "source": "Année d'abonnement",
+   "cible": ""
+  },
+  {
+   "source": "PERIODICITE (Scode2)",
+   "cible": ""
+  },
+  {
+   "source": "Exemplaires",
+   "cible": ""
+  },
+  {
+   "source": "RECLAMER le",
+   "cible": ""
+  },
+  {
+   "source": "Localisation",
+   "cible": ""
+  },
+  {
+   "source": "Loc. Réception",
+   "cible": ""
+  },
+  {
+   "source": "Fournisseur",
+   "cible": ""
+  },
+  {
+   "source": "Code Per.3",
+   "cible": ""
+  },
+  {
+   "source": "Code GESTION (PER)",
+   "cible": ""
+  },
+  {
+   "source": "Màjcpt",
+   "cible": ""
+  },
+  {
+   "source": "Comptep",
+   "cible": ""
+  },
+  {
+   "source": "Label Unimarc",
+   "cible": ""
+  },
+  {
+   "source": "info complémentaire MARC 843",
+   "cible": ""
+  },
+  {
+   "source": "Cote",
+   "cible": ""
+  },
+  {
+   "source": "Attention : Les champ 866 et 843 (voir ci dessous) sont présents dans la notice fiche (c)  et pas dans les données Marc de la notice bibliographique (b)\nInfo complementaires    843              36 derniers mois en salle\nLa Bib. conserve :    866              1976-1987; 1989-",
+   "cible": ""
+  }
+ ],
+ "Notices exemplaire (i)": [
+  {
+   "source": "Numéro de notice (i)",
+   "cible": ""
+  },
+  {
+   "source": "Dernière Maj",
+   "cible": ""
+  },
+  {
+   "source": "Crée :",
+   "cible": ""
+  },
+  {
+   "source": "Révisions",
+   "cible": ""
+  },
+  {
+   "source": "#Exemplaire",
+   "cible": ""
+  },
+  {
+   "source": "Code Exemplaire 1",
+   "cible": ""
+  },
+  {
+   "source": "Code de gestion",
+   "cible": ""
+  },
+  {
+   "source": "Type exemplaire",
+   "cible": ""
+  },
+  {
+   "source": "Prix",
+   "cible": ""
+  },
+  {
+   "source": "Date Prêt",
+   "cible": ""
+  },
+  {
+   "source": "Lieu Emprunt Exemplaire",
+   "cible": ""
+  },
+  {
+   "source": "Échéance",
+   "cible": ""
+  },
+  {
+   "source": "Lecteur",
+   "cible": ""
+  },
+  {
+   "source": "Dernier emprunteur",
+   "cible": ""
+  },
+  {
+   "source": "Dernier retour",
+   "cible": ""
+  },
+  {
+   "source": "Date inventaire",
+   "cible": ""
+  },
+  {
+   "source": "Lieu Retour Exemplaire",
+   "cible": ""
+  },
+  {
+   "source": "Nbre Renouvellements",
+   "cible": ""
+  },
+  {
+   "source": "Nbre retards",
+   "cible": ""
+  },
+  {
+   "source": "Date avis de retard",
+   "cible": ""
+  },
+  {
+   "source": "Usage interne 3",
+   "cible": ""
+  },
+  {
+   "source": "Date rappel anticipé",
+   "cible": ""
+  },
+  {
+   "source": "Total prêts",
+   "cible": ""
+  },
+  {
+   "source": "Total renouvellements",
+   "cible": ""
+  },
+  {
+   "source": "Date prêt précédent",
+   "cible": ""
+  },
+  {
+   "source": "Localisation",
+   "cible": ""
+  },
+  {
+   "source": "Regle de prêt n°",
+   "cible": ""
+  },
+  {
+   "source": "Statut",
+   "cible": ""
+  },
+  {
+   "source": "Usage interne",
+   "cible": ""
+  },
+  {
+   "source": "Photocopies",
+   "cible": ""
+  },
+  {
+   "source": "Message Exemplaire",
+   "cible": ""
+  },
+  {
+   "source": "Communication",
+   "cible": ""
+  },
+  {
+   "source": "Prêt année en cours",
+   "cible": ""
+  },
+  {
+   "source": "Prêts années prec.",
+   "cible": ""
+  },
+  {
+   "source": "Cote",
+   "cible": ""
+  },
+  {
+   "source": "Code barre Document",
+   "cible": ""
+  },
+  {
+   "source": "Note système",
+   "cible": ""
+  },
+  {
+   "source": "Note de réserve",
+   "cible": ""
+  },
+  {
+   "source": "Message",
+   "cible": ""
+  },
+  {
+   "source": "Note système",
+   "cible": ""
+  },
+  {
+   "source": "Hyperlien",
+   "cible": ""
+  },
+  {
+   "source": "Document recherché le",
+   "cible": ""
+  },
+  {
+   "source": "Champ exemplaire",
+   "cible": ""
+  },
+  {
+   "source": "Ancienne localisation",
+   "cible": ""
+  },
+  {
+   "source": "Ancienne cote",
+   "cible": ""
+  }
+ ],
+ "Notices - Usagers (p)": [
+  {
+   "source": "Numéro de notice (p)",
+   "cible": "Non"
+  },
+  {
+   "source": "Dernière Maj",
+   "cible": "Non"
+  },
+  {
+   "source": "Crée :",
+   "cible": "Oui"
+  },
+  {
+   "source": "Révisions",
+   "cible": "Non"
+  },
+  {
+   "source": "Date d'expiration",
+   "cible": "OUi"
+  },
+  {
+   "source": "Sexe",
+   "cible": "OUi"
+  },
+  {
+   "source": "CSP",
+   "cible": "OUi"
+  },
+  {
+   "source": "Ecoles",
+   "cible": "OUi"
+  },
+  {
+   "source": "Types lecteurs",
+   "cible": "OUi"
+  },
+  {
+   "source": "Total Prêts",
+   "cible": "OUi"
+  },
+  {
+   "source": "Prets en cours",
+   "cible": "OUi"
+  },
+  {
+   "source": "Date de naissance",
+   "cible": "OUi"
+  },
+  {
+   "source": "Bibliothèque d'inscription",
+   "cible": "OUi"
+  },
+  {
+   "source": "Message lecteur",
+   "cible": "OUi"
+  },
+  {
+   "source": "Blocage manuel",
+   "cible": "OUi"
+  },
+  {
+   "source": "Declarés rendus",
+   "cible": "OUi"
+  },
+  {
+   "source": "Sommes à payer",
+   "cible": "Non"
+  },
+  {
+   "source": "Ex type A en cours",
+   "cible": "Oui"
+  },
+  {
+   "source": "Ex type B en cours",
+   "cible": "Oui"
+  },
+  {
+   "source": "Demandes PEB",
+   "cible": "Non"
+  },
+  {
+   "source": "Ex type C en cours",
+   "cible": "Oui"
+  },
+  {
+   "source": "Ex type D en cours",
+   "cible": "Oui"
+  },
+  {
+   "source": "Dernière activité circ",
+   "cible": "Oui"
+  },
+  {
+   "source": "Préférence pour avis",
+   "cible": "Oui"
+  },
+  {
+   "source": "Nom / Prénom",
+   "cible": "Oui"
+  },
+  {
+   "source": "Autre nom lecteur",
+   "cible": "Oui"
+  },
+  {
+   "source": "Adresse 1",
+   "cible": "Oui"
+  },
+  {
+   "source": "Adresse 2",
+   "cible": "Oui"
+  },
+  {
+   "source": "Note",
+   "cible": "Oui"
+  },
+  {
+   "source": "Code-barres lecteur",
+   "cible": "Oui"
+  },
+  {
+   "source": "Adresse courriel",
+   "cible": "Oui"
+  },
+  {
+   "source": "Téléphone 1",
+   "cible": "Oui"
+  },
+  {
+   "source": "Téléphone 2",
+   "cible": "Oui"
+  },
+  {
+   "source": "Pin",
+   "cible": "Non"
+  },
+  {
+   "source": "Retrait résa bus",
+   "cible": "Non"
+  },
+  {
+   "source": "Num.CNI",
+   "cible": "Oui"
+  }
+ ]
+}

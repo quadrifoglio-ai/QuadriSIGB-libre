@@ -1,0 +1,104 @@
+name: Accessibilité (WCAG 2.1 A et AA)
+
+# Contrôle outillé exécuté à chaque version : un navigateur sans interface parcourt
+# un échantillon de pages représentatif du catalogue public, du compte lecteur, du
+# catalogage, de la circulation et de l'administration ; le moteur d'analyse axe-core
+# y recherche les violations détectables automatiquement et la construction échoue
+# dès qu'une violation apparaît.
+#
+# Le détail de l'échantillon et des règles retenues se lit dans scripts/audit_accessibilite.py.
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  axe:
+    name: axe-core (échantillon des cinq domaines)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      # L'image de l'API embarque les modèles d'embeddings : le disque du runner
+      # doit être dégagé avant la construction, sinon elle échoue faute de place.
+      - name: Libérer de l'espace disque
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
+                      /usr/local/share/boost /usr/share/swift
+          sudo docker image prune -af
+          df -h /
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      # axe-core est servi depuis le paquet installé : aucune requête vers un
+      # domaine tiers pendant la mesure.
+      - name: Installer les dépendances du front
+        working-directory: frontend
+        run: npm ci --legacy-peer-deps
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installer le pilote de navigateur
+        run: |
+          pip install playwright==1.49.1
+          python -m playwright install --with-deps chromium
+
+      - name: Démarrer l'application
+        env:
+          DB_PASS: motdepasse_integration
+          SECRET_KEY: cle_integration
+          MEILI_KEY: cle_meili_integration
+          SIP2_ACS_PASSWORD: sip2_integration
+          QSIGB_ENV: test
+        run: docker compose up -d --build db meilisearch api frontend
+
+      - name: Attendre l'initialisation de la base
+        run: |
+          for essai in $(seq 1 90); do
+            if curl -sf http://localhost:8561/api/public/params > /dev/null; then
+              echo "API prête après ${essai} tentatives."
+              exit 0
+            fi
+            sleep 5
+          done
+          docker compose logs --tail 100 api
+          exit 1
+
+      - name: Charger le jeu de démonstration
+        run: docker exec quadrisigb-api python3 seed_demo.py
+
+      # Sans index, la page de résultats n'affiche ni notices ni facettes :
+      # la mesure porterait sur un écran vide.
+      - name: Indexer le catalogue
+        run: |
+          jeton=$(curl -sf -X POST http://localhost:8561/api/auth/login \
+                    -d 'username=admin&password=admin' \
+                  | python3 -c 'import sys, json; print(json.load(sys.stdin)["access_token"])')
+          curl -sf -X POST http://localhost:8561/api/search/reindex \
+               -H "Authorization: Bearer $jeton"
+
+      - name: Mesure d'accessibilité
+        run: |
+          python3 scripts/audit_accessibilite.py \
+            --url http://localhost:8560 \
+            --json rapport_accessibilite.json
+
+      - name: Conserver le rapport détaillé
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapport-accessibilite
+          path: rapport_accessibilite.json
+          if-no-files-found: ignore
+
+      - name: Journaux de l'application en cas d'échec
+        if: failure()
+        run: docker compose logs --tail 200 api frontend

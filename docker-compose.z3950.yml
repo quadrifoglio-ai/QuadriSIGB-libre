@@ -1,0 +1,33 @@
+# Serveur Z39.50 : expose le catalogue à des tiers, chez les établissements qui l'exigent.
+# Service isolé, en lecture seule ; le SIGB fonctionne sans lui. Pour le raccorder depuis un
+# réseau tiers, réglez QS_ECOUTE_Z3950 dans le fichier .env.
+#   docker compose -f docker-compose.yml -f docker-compose.z3950.yml up -d
+services:
+  z3950:
+    build: ./z3950
+    container_name: quadrisigb-z3950
+    restart: always
+    user: "10001:10001"
+    init: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    ports:
+      - "${QS_ECOUTE_Z3950:-127.0.0.1}:2100:2100"
+    environment:
+      - DB_HOST=db
+      - DB_NAME=quadrisigb_db
+      - DB_USER=root
+      - DB_PASS=${DB_PASS:?DB_PASS absent du fichier .env}
+      - Z3950_DATABASE=${Z3950_DATABASE:-quadrisigb}
+      - LOG_LEVEL=INFO
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 2100), 3).close()"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
+    depends_on:
+      - db

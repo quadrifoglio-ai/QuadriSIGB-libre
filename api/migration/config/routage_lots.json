@@ -1,0 +1,17 @@
+{
+ "commentaire": "Routage des notices en lots de conversion à partir du code de localisation de leurs exemplaires (zone 945 $l), quand l'export source ne porte pas de zone de lot. Les règles sont examinées dans l'ordre : la première dont le préfixe correspond à l'une des localisations de la notice l'emporte. Le plan de rangement change à chaque établissement : ce fichier est à réécrire au début de chaque reprise.",
+ "lot_par_defaut": 2,
+ "libelle_lot_par_defaut": "lecture publique courante",
+ "regles": [
+  {
+   "prefixe": "fb",
+   "lot": 4,
+   "libelle": "Fonds de conservation d'une fondation"
+  },
+  {
+   "prefixe": "mg",
+   "lot": 3,
+   "libelle": "Magasins"
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+name: Installation neuve
+
+# Le jour de la bascule, un établissement reçoit une base de données vide et joue
+# l'installation complète. C'est le seul chemin qui compte ce jour-là, et c'est
+# celui que les instances en service n'exercent jamais : elles ont accumulé leur
+# schéma version après version, si bien qu'une colonne jamais créée, une migration
+# posée avant la colonne qu'elle prend pour repère ou une clé étrangère déclarée
+# avant sa table de référence y restent invisibles — et sont fatales sur une base
+# vierge.
+#
+# Ce travail part donc d'une base vide à chaque poussée, joue l'installation telle
+# qu'un client la joue, puis exerce les opérations sans lesquelles le logiciel
+# n'ouvre pas : connexion d'un agent, connexion d'un lecteur, catalogage d'une
+# notice et d'un exemplaire, prêt, retour, catalogue public. L'installation est
+# ensuite rejouée sur la même base, et le parcours refait, pour démontrer qu'elle
+# est idempotente.
+#
+# Le détail du parcours se lit dans scripts/installation_neuve.py.
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  base-vierge:
+    name: Installation sur une base vide, puis rejeu
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      # L'image de l'interface de programmation embarque les modèles d'embeddings
+      # et pèse une douzaine de gigaoctets : le disque du runner doit être dégagé
+      # avant la construction, sinon elle s'arrête faute de place.
+      - name: Libérer de l'espace disque
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
+                      /usr/local/share/boost /usr/share/swift
+          sudo docker image prune -af
+          df -h /
+
+      # Aucun volume préexistant : la base démarre vide, comme chez le client.
+      - name: Vérifier qu'aucune donnée ne préexiste
+        run: |
+          if docker volume inspect "$(basename "$PWD" | tr '[:upper:]' '[:lower:]')_mysql_data" > /dev/null 2>&1; then
+            echo "Un volume de base préexiste : l'épreuve ne partirait pas d'une base vierge."
+            exit 1
+          fi
+
+      - name: Installation — démarrage de la pile
+        env:
+          DB_PASS: motdepasse_integration
+          SECRET_KEY: cle_integration
+          MEILI_KEY: cle_meili_integration
+          SIP2_ACS_PASSWORD: sip2_integration
+          QSIGB_ENV: test
+        run: docker compose up -d --build db meilisearch api frontend
+
+      - name: Parcours de fumée sur la base neuve
+        run: |
+          python3 scripts/installation_neuve.py \
+            --url http://localhost:8561 \
+            --site http://localhost:8560
+
+      # Une installation doit pouvoir être rejouée : c'est ce que fait chaque
+      # montée de version chez le client, sur une base qui porte déjà des données.
+      - name: Seconde installation sur la même base
+        run: docker exec quadrisigb-api python3 init_db.py
+
+      - name: Parcours de fumée après le rejeu
+        run: |
+          docker compose restart api
+          python3 scripts/installation_neuve.py \
+            --url http://localhost:8561 \
+            --site http://localhost:8560
+
+      - name: Journaux de l'installation en cas d'échec
+        if: failure()
+        run: docker compose logs --tail 300 api db
