@@ -29,7 +29,7 @@ matplotlib==3.11.0
 # Lecture des classeurs .xlsx : fichiers de crédits budgétaires déposés par le
 # service financier. Le format CSV reste lu sans dépendance.
 openpyxl==3.1.5
-stripe==15.2.1
+stripe==17.1.0
 # OCR + ALTO (Tesseract via ocrmypdf, ALTO XML export, indexation plein texte)
 # Également utilisé par l'export EAD3 (lxml)
 ocrmypdf==17.6.0
