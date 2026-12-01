@@ -35,7 +35,7 @@ stripe==15.2.1
 ocrmypdf==17.6.0
 pytesseract==0.3.13
 lxml==6.1.1
-Pillow==12.2.0
+Pillow==13.0.0
 # Métadonnées audio / vidéo (durée, codecs, bitrate) — pymediainfo bind libmediainfo
 pymediainfo==7.0.1
 # MFA forte par TOTP applicatif (RFC 6238) + génération du QR code d'enrôlement
