@@ -1,43 +1,43 @@
-fastapi==0.137.1
-uvicorn[standard]==0.49.0
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
 mysql-connector-python==9.7.0
 python-jose[cryptography]==3.5.0
 cryptography==49.0.0
 defusedxml==0.7.1
 bcrypt==5.0.0
-python-dotenv==1.2.2
-python-multipart==0.0.32
-pymarc==5.3.1
-meilisearch==0.41.1
+python-dotenv==1.2.4
+python-multipart==0.0.34
+pymarc==5.4.1
+meilisearch==0.43.0
 python-dateutil==2.9.0.post0
-apscheduler==3.11.2
-httpx==0.28.1
-authlib==1.7.2
+apscheduler==3.11.3
+httpx==0.29.0
+authlib==1.9.10
 # SAML SP (auth déléguée à un IdP SAML, ex. LDAP via fédération) — requiert xmlsec1 (cf. Dockerfile)
 python3-saml==1.16.0
 # Annuaires LDAP et Active Directory (bibliothèque pure Python, sans dépendance système).
 ldap3==2.9.1
-fpdf2==2.8.7
+fpdf2==2.9.0
 psutil==7.2.2
 sentence-transformers==5.6.0
-faiss-cpu==1.14.3
-numpy==2.4.6
-scikit-learn==1.9.0
-joblib==1.5.3
-pandas==3.0.3
-matplotlib==3.11.0
+faiss-cpu==1.16.0
+numpy==2.5.5
+scikit-learn==1.9.1
+joblib==1.6.0
+pandas==3.1.1
+matplotlib==3.11.2
 # Lecture des classeurs .xlsx : fichiers de crédits budgétaires déposés par le
 # service financier. Le format CSV reste lu sans dépendance.
 openpyxl==3.1.5
 stripe==15.2.1
 # OCR + ALTO (Tesseract via ocrmypdf, ALTO XML export, indexation plein texte)
 # Également utilisé par l'export EAD3 (lxml)
-ocrmypdf==17.6.0
+ocrmypdf==17.14.2
 pytesseract==0.3.13
-lxml==6.1.1
+lxml==6.2.0
 Pillow==12.2.0
 # Métadonnées audio / vidéo (durée, codecs, bitrate) — pymediainfo bind libmediainfo
 pymediainfo==7.0.1
 # MFA forte par TOTP applicatif (RFC 6238) + génération du QR code d'enrôlement
-pyotp==2.10.0
+pyotp==2.12.2
 qrcode[pil]==8.2

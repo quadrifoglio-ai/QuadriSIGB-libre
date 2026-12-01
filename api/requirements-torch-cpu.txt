@@ -25,4 +25,4 @@
 #
 # Pour relever la version : vérifier que la roue existe bien pour la version de
 # Python de l'image sur https://download.pytorch.org/whl/cpu/torch/
-torch==2.13.0+cpu
+torch==2.15.0
