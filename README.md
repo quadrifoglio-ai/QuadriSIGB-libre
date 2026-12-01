@@ -23,6 +23,15 @@ L'aide en ligne de l'application décrit chaque écran. Le dossier `docs/` rasse
 
 ## Installation
 
+### Prérequis
+
+- Un serveur Linux 64 bits avec Docker 24 ou plus récent et son module `compose`. Le script `install.sh` installe Docker lui-même sur un serveur Debian ou Ubuntu vierge.
+- Deux processeurs et 4 Go de mémoire au moins. L'API charge un modèle de recherche sémantique au démarrage.
+- 25 Go d'espace disque libre. L'image de l'API pèse environ 6 Go une fois construite, et sa construction en demande nettement plus. Il faut ajouter la place de la base et de l'index de recherche, qui grandissent avec le catalogue.
+- Pour une installation publique, un nom de domaine qui pointe vers le serveur et les ports 80 et 443 ouverts : `install.sh` obtient alors le certificat TLS auprès de Let's Encrypt.
+
+### Installation automatique
+
 Le script `install.sh` peut installer QuadriSIGB sur un serveur Debian ou Ubuntu vierge, certificat TLS compris :
 
 ```bash
@@ -30,7 +39,9 @@ curl -sSL https://raw.githubusercontent.com/quadrifoglio-ai/QuadriSIGB-libre/mai
   | bash -s -- --domain sigb.mabibliotheque.fr --email admin@mabibliotheque.fr --nom "Bibliothèque municipale"
 ```
 
-Pour une installation à la main, copiez `.env.example` en `.env`, remplacez chaque valeur `changeme` par un secret de votre choix, puis lancez la pile :
+### Installation à la main
+
+Copiez `.env.example` en `.env`, remplacez chaque valeur `changeme` par un secret de votre choix, puis lancez la pile :
 
 ```bash
 docker compose up -d
